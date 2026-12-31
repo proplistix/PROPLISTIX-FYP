@@ -251,6 +251,53 @@ def _launch(pw, headless):
     return pw.chromium.launch(**kwargs)
 
 
+CHALLENGE_MARKERS = ("One moment, please", "Just a moment",
+                     "Checking your browser", "cf-challenge",
+                     "Verify you are human")
+
+
+def _is_challenge(html):
+    return any(m in html for m in CHALLENGE_MARKERS)
+
+
+def _goto(page, url, delay_s, challenge_wait_s=90):
+    """Load a page, patiently waiting out Cloudflare's automatic JS check.
+
+    The check normally clears by itself in a real browser; the mistake is
+    navigating away / reloading before it finishes, which restarts it.
+    So: load once, then poll the same page until real content appears.
+    If a human captcha checkbox appears, we keep waiting (headed mode lets
+    the operator click it) — we never solve captchas programmatically.
+    """
+    page.goto(url, wait_until="domcontentloaded", timeout=60000)
+    waited = 0
+    while _is_challenge(page.content()) and waited < challenge_wait_s:
+        if waited == 0:
+            print("  Cloudflare check detected — waiting for it to clear "
+                  "(do not close the browser)...", flush=True)
+        page.wait_for_timeout(3000)
+        waited += 3
+    page.wait_for_timeout(int(delay_s * 1000))
+    return page.content()
+
+
+def _save(records, errors, urls, limit, search_url, fetched_at):
+    payload = {"metadata": {
+        "source": "Graana.com Lahore residential listings for sale",
+        "search_url": search_url,
+        "extraction_method": "Playwright real-browser automation (public pages)",
+        "fetched_at": fetched_at, "limit": limit,
+        "urls_discovered": len(urls), "total_records": len(records),
+        "errors": errors[:20],
+        "note": "Test/sample scrape capped at limit; no seller/agent "
+                "personal data stored."}, "records": records}
+    if records:
+        os.makedirs(os.path.dirname(OUT), exist_ok=True)
+        with open(OUT, "w", encoding="utf-8") as fh:
+            json.dump(payload, fh, indent=2, ensure_ascii=False)
+    return payload
+
+
 def scrape(headless=False, limit=50, delay_s=DELAY_S, search_url=SEARCH_URL):
     from playwright.sync_api import sync_playwright
 
@@ -263,9 +310,7 @@ def scrape(headless=False, limit=50, delay_s=DELAY_S, search_url=SEARCH_URL):
         while len(urls) < limit:
             url = search_url if page_no == 1 else f"{search_url}?page={page_no}"
             try:
-                page.goto(url, wait_until="domcontentloaded", timeout=60000)
-                page.wait_for_timeout(int(delay_s * 1000))
-                found = parse_search_html(page.content())
+                found = parse_search_html(_goto(page, url, delay_s))
             except Exception as exc:
                 errors.append(f"search page {page_no}: {exc}")
                 break
@@ -274,38 +319,30 @@ def scrape(headless=False, limit=50, delay_s=DELAY_S, search_url=SEARCH_URL):
                 break
             urls.extend(new)
             page_no += 1
-        for url in urls[:limit]:
+        for i, url in enumerate(urls[:limit], 1):
+            print(f"[{i}/{min(limit, len(urls))}] {url}", flush=True)
             try:
-                page.goto(url, wait_until="domcontentloaded", timeout=60000)
-                page.wait_for_timeout(int(delay_s * 1000))
-                rec = parse_listing_html(page.content(), url, fetched_at)
+                rec = parse_listing_html(_goto(page, url, delay_s), url, fetched_at)
                 if rec["title"] or rec["price_pkr"]:
                     records.append(rec)
+                    # Checkpoint after every listing: closing the browser
+                    # or a crash never loses already-scraped records.
+                    _save(records, errors, urls, limit, search_url, fetched_at)
                 else:
                     errors.append(f"unparsed: {url}")
             except Exception as exc:
                 errors.append(f"{url}: {exc}")
+                if "has been closed" in str(exc):
+                    print("Browser closed by operator; stopping. "
+                          f"{len(records)} records already saved.", flush=True)
+                    break
         browser.close()
 
-    payload = {"metadata": {
-        "source": "Graana.com Lahore residential listings for sale",
-        "search_url": search_url,
-        "extraction_method": "Playwright real-browser automation (public pages)",
-        "fetched_at": fetched_at,
-        "limit": limit,
-        "urls_discovered": len(urls),
-        "total_records": len(records),
-        "errors": errors[:20],
-        "note": "Test/sample scrape capped at limit; no seller/agent "
-                "personal data stored.",
-    }, "records": records}
+    payload = _save(records, errors, urls, limit, search_url, fetched_at)
     if not records:
         print("No records extracted; existing data file left untouched.")
         print(json.dumps(payload["metadata"], indent=2))
         return payload
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w", encoding="utf-8") as fh:
-        json.dump(payload, fh, indent=2, ensure_ascii=False)
     print(json.dumps(payload["metadata"], indent=2))
     print(f"Wrote {OUT} ({len(records)} records)")
     return payload
