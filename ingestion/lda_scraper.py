@@ -258,7 +258,22 @@ def scrape_browser(headless=False, max_scrolls=40, delay_s=2.0):
     fetched_at = datetime.now(timezone.utc).isoformat()
     records, per_list = [], {}
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(headless=headless)
+        # Honour HTTPS_PROXY/HTTP_PROXY when present (CI/sandbox networks
+        # often require an egress proxy; without it Chromium fails with
+        # ERR_TUNNEL_CONNECTION_FAILED before reaching the site).
+        proxy_url = (os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+                     or os.environ.get("HTTP_PROXY") or os.environ.get("http_proxy"))
+        launch_kwargs = {"headless": headless}
+        if proxy_url:
+            from urllib.parse import unquote, urlsplit
+            parts = urlsplit(proxy_url)
+            proxy = {"server": f"{parts.scheme}://{parts.hostname}:{parts.port}"}
+            if parts.username:
+                proxy["username"] = unquote(parts.username)
+            if parts.password:
+                proxy["password"] = unquote(parts.password)
+            launch_kwargs["proxy"] = proxy
+        browser = pw.chromium.launch(**launch_kwargs)
         page = browser.new_page()
         for status, url in LISTS.items():
             try:
