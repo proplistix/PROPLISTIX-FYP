@@ -127,3 +127,50 @@ In the Muse sandbox VM the live run fails with
 `ERR_TUNNEL_CONNECTION_FAILED` (sandbox egress proxy is incompatible with
 Chromium — same as LDA; not a Graana block). Parser logic is unit-tested
 with fixtures; the live run happens on a team machine.
+
+---
+
+# Portal #2 — Zameen.com Lahore listings (test scraper)
+
+Built after Graana (one portal at a time). Code ready; live run pending
+on a team machine (see VM note).
+
+## Source / URL pattern (discovered 31 Dec 2026)
+- Search: `https://www.zameen.com/Houses_Property/Lahore-1-1.html`
+  (Lahore city id 1; pagination `Lahore-1-2.html`, `Lahore-1-3.html`…;
+  ~25 listings/page)
+- Detail: `https://www.zameen.com/Property/<slug>-<listing_id>-<location_id>-1.html`
+
+## Compliance
+- `robots.txt` checked 31 Dec 2026: disallows `/account`, `/ads/`,
+  `/international/`, `area_min`/`area_max`/`load_all_prop` parameters and
+  relative city links (`/Lahore*`, `/Bahria*`, …). The search path
+  `/Houses_Property/Lahore-1-N.html` and detail path `/Property/…` are
+  **not** disallowed; the scraper uses only those, no filter parameters.
+- Playwright Chromium, headed default; Cloudflare automatic check is
+  waited out (never navigated away from), no captcha solving/spoofing.
+- ≥3 s between page loads (Zameen is stricter than Graana); cap 50.
+- **No seller/agent personal data stored**; phones/emails scrubbed.
+- Checkpoint save after every listing; empty runs never overwrite data.
+
+## Parser
+JSON-LD first, Zameen Details-table text fallback second
+(Property Type / Bedrooms N Beds / Bathrooms N Baths / Area N Marla,
+PKR Crore/Lakh). Same normalized schema as Graana, output
+`data/zameen_listings.json`.
+
+## Run (Zain / team machine)
+```
+git pull
+python ingestion/zameen_scraper.py            # headed, cap 50
+python -c "import json; d=json.load(open('ingestion/data/zameen_listings.json')); print(d['metadata'])"
+git add ingestion/data/zameen_listings.json
+git commit -m "data: Zameen Lahore sample listings via browser mode"
+git push
+```
+If Cloudflare box appears: wait, don't close the browser (same as Graana).
+
+## VM run note
+Sandbox VM live run 31 Dec 2026: `ERR_TUNNEL_CONNECTION_FAILED` on search
+page 1 (proxy vs Chromium, same as LDA/Graana — not a Zameen block).
+0 records, no data file created. Parser unit-tested with fixtures.
