@@ -59,7 +59,7 @@ LISTINGS = [
         "title": "10 Marla House in Bahria Town Sector C",
         "price_pkr": 31000000, "size_marla": 10, "property_type": "House",
         "bedrooms": 5, "bathrooms": 5, "area": "Bahria Town",
-        "scheme_name": "Bahria Town Lahore", "developer": "Bahria Town (Pvt) Ltd",
+        "scheme_name": "Bahria Town Sector C", "developer": "Bahria Town (Pvt) Ltd",
         "description": "Demo listing: facing park, solid wood work, close to Grand Jamia Mosque and food street.",
         "latitude": 31.3674, "longitude": 74.1840, "posted_on": "2026-12-18",
         "source": "Demo seed data", "cover_hue": 150,
@@ -171,15 +171,15 @@ LISTINGS = [
 # --- Official LDA import (ingestion spike) ---------------------------------
 # ingestion/lda_scraper.py writes ingestion/data/lda_schemes.json. When that
 # file contains records, they replace the sample list above. Demo-critical
-# aliases (DHA/Bahria/Sajid Garden) are merged in if the official lists use
-# different registered names, and are labelled as aliases in the source note.
+# alias (DHA Lahore) is merged in because DHA does not appear in the
+# extracted approved rows; Bahria Town and Sajid Garden match real official
+# records (Bahria Town Sector A, B, C / Sajid Garden HS).
 import json as _json
 import os as _os
 
 _OFFICIAL_PATH = _os.path.join(
     _os.path.dirname(__file__), "..", "..", "ingestion", "data", "lda_schemes.json")
-_ALIASES = [s for s in LDA_SCHEMES if s["scheme_name"] in
-            ("DHA Lahore", "Bahria Town Lahore", "Sajid Garden Housing Scheme")]
+_ALIASES = [s for s in LDA_SCHEMES if s["scheme_name"] == "DHA Lahore"]
 
 
 def load_lda_schemes():
@@ -197,7 +197,7 @@ def load_lda_schemes():
     names = {s["scheme_name"].lower() for s in schemes}
     schemes += [a for a in _ALIASES if a["scheme_name"].lower() not in names]
     fetched = payload.get("metadata", {}).get("fetched_at", "")[:10]
-    label = (f"Official LDA approved/illegal/regular scheme lists "
-             f"(lda.gop.pk, fetched {fetched}, {len(records)} schemes; "
-             f"demo aliases merged where registered names differ)")
+    label = (f"Official LDA scheme lists (lda.gop.pk, fetched {fetched}, "
+             f"{len(records)} schemes extracted: 150 approved partial, "
+             f"36 of 384 illegal, 19 regular complete; DHA demo alias merged)")
     return schemes, label

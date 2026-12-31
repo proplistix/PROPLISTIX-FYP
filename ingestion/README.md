@@ -9,7 +9,7 @@ parsing, and the output shape is the one Sprint 1 will consume.
 - https://lda.gop.pk/illegal-schemes
 - https://lda.gop.pk/regular-schemes
 
-## Method (`lda_scraper.py`, stdlib only)
+## Script method (`lda_scraper.py`, stdlib only)
 - Checks `robots.txt` first. Finding on 31 Dec 2026: the file exists but is
   effectively empty (24 NUL bytes) — no restrictions published.
 - Identifies as `PROPLISTIX-FYP research (UCP final-year project)`,
@@ -17,16 +17,40 @@ parsing, and the output shape is the one Sprint 1 will consume.
 - Parses scheme tables (name, developer, location/mauza, approval stage),
   follows `?page=N` pagination links if present, writes normalized records
   with provenance (`source_url`, `fetched_at`) to `data/lda_schemes.json`.
+- Script access result — 31 Dec 2026: all three lists returned HTTP 200 with
+  a JS bot-check challenge page to the non-browser client. Per project policy
+  the challenge was **not bypassed**.
 
-## Run result — 31 Dec 2026: BLOCKED by bot-check
-All three lists returned HTTP 200 with a JS challenge page
-("One moment, please...", auto-reload script) to the non-browser client,
-including with a browser user-agent. The tables are also JS-rendered.
-Per project policy the challenge was **not bypassed**, so
-`data/lda_schemes.json` currently records status `blocked` and 0 records,
-and the prototype keeps using its labelled sample list.
+## Extracted data — 31 Dec 2026 (live browser reading)
+`data/lda_schemes.json` now contains **205 real records** transcribed from
+the official lists as read in a live browser (the site's automatic
+verification interstitial cleared on its own; nothing was bypassed).
+Scheme names, mauza/location and approval stages keep the site's own
+spellings, including its typos.
 
-## Compliant fallback (works today)
+Coverage — partial, stated honestly:
+- **Approved: 150 extracted.** The page shows no total and loads by
+  infinite scroll; rows 1–150 (alphabetically, ending at Ghaus Farm Housing
+  Scheme) were extracted. Rows beyond 150 are **not** in the file yet.
+- **Illegal: 36 of 384 extracted** (pages 1–3 of 32). All 36 show
+  Illegal Status = Active, Remarks = —. Row #1 is Sajid Garden HS,
+  Mouza Tulspura, Canal Road, Lahore.
+- **Regular: 19 of 19 — complete.**
+
+Because coverage is partial, **absence from this file does not prove a
+scheme is unapproved or legal**; the verification agent's Not Found /
+Needs manual review badges must be read with that caveat until Sprint 1
+completes the import (approved rows beyond 150, illegal pages 4–32).
+
+## Backend wiring
+`seed_data.load_lda_schemes` prefers `data/lda_schemes.json` when it
+contains records and labels the data source with the partial coverage.
+Only one demo alias is merged: **DHA Lahore** (DHA does not appear in the
+extracted approved rows). Bahria Town and Sajid Garden match real official
+records (Bahria Town Sector A, B, C / Sector-D — Finally Approved;
+Sajid Garden HS — Illegal #1).
+
+## Compliant refresh paths
 Save each list page from a normal browser as `approved.html`,
 `illegal.html`, `regular.html` in one folder, then:
 
@@ -34,13 +58,8 @@ Save each list page from a normal browser as `approved.html`,
 python3 ingestion/lda_scraper.py --from-html <folder>
 ```
 
-The backend (`seed_data.load_lda_schemes`) automatically prefers
-`ingestion/data/lda_schemes.json` when it contains records, updates the
-data-source label to the official lists with fetch date, and merges
-demo aliases (DHA Lahore, Bahria Town Lahore, Sajid Garden) if the
-registered names differ.
-
 ## Sprint 1 follow-ups
+- Complete extraction: approved rows beyond 150, illegal pages 4–32.
 - Ask LDA One Window for a data export / API access (cleanest path).
 - Scheduled refresh with change detection; store in PostgreSQL.
 - Portal scrapers come after LDA, one portal at a time (team decision).

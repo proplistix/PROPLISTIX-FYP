@@ -1,30 +1,2038 @@
 {
   "metadata": {
-    "source": "Lahore Development Authority official scheme lists",
-    "fetched_at": "2026-12-31T16:43:21.996225+00:00",
-    "robots_txt": "empty (no restrictions published)",
-    "user_agent": "PROPLISTIX-FYP research (UCP final-year project; contact via github.com/proplistix)",
-    "lists": {
-      "Approved": {
-        "url": "https://lda.gop.pk/approved-schemes",
-        "http": 200,
-        "count": 0,
-        "status": "blocked: JS bot-check challenge page served to non-browser client; not bypassed"
-      },
-      "Illegal": {
-        "url": "https://lda.gop.pk/illegal-schemes",
-        "http": 200,
-        "count": 0,
-        "status": "blocked: JS bot-check challenge page served to non-browser client; not bypassed"
-      },
-      "Regular": {
-        "url": "https://lda.gop.pk/regular-schemes",
-        "http": 200,
-        "count": 0,
-        "status": "blocked: JS bot-check challenge page served to non-browser client; not bypassed"
-      }
+    "source": "official LDA lists (Lahore Development Authority approved, illegal and regular scheme lists)",
+    "urls": {
+      "Approved": "https://lda.gop.pk/approved-schemes",
+      "Illegal": "https://lda.gop.pk/illegal-schemes",
+      "Regular": "https://lda.gop.pk/regular-schemes"
     },
-    "total_records": 0
+    "fetched_at": "2026-12-31",
+    "extraction_method": "live browser reading (script access bot-checked)",
+    "coverage": {
+      "Approved": "150 extracted (total not displayed, infinite scroll; rows 1-150 alphabetically, ending at Ghaus Farm Housing Scheme)",
+      "Illegal": "36 of 384 extracted (pages 1-3 of 32)",
+      "Regular": "19 of 19 complete"
+    },
+    "counts": {
+      "Approved": 150,
+      "Illegal": 36,
+      "Regular": 19
+    },
+    "total_records": 205,
+    "notes": "Scheme names, mauza/location and approval stages transcribed as shown on lda.gop.pk, including site spellings/typos. Partial coverage: absence from this file does not prove a scheme is unapproved or legal. Illegal rows extracted all show Illegal Status = Active, Remarks = —."
   },
-  "records": []
+  "records": [
+    {
+      "sr_no": 1,
+      "scheme_name": "2nd Revised Layout Plan Of Etihad Town Phase-Ii",
+      "status": "Approved",
+      "mauza": "Jhedu",
+      "location": "Jhedu",
+      "approval_stage": "Technically Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 2,
+      "scheme_name": "Green Palms\" Housing Scheme",
+      "status": "Approved",
+      "mauza": "Mouza Ghang Shareef, Tehsil Raiwind, District Lahore",
+      "location": "Mouza Ghang Shareef, Tehsil Raiwind, District Lahore",
+      "approval_stage": "Technically Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 3,
+      "scheme_name": "Abdalians Cooperative Housing Society Phase-I",
+      "status": "Approved",
+      "mauza": "Mouza Niaz Beg, Lahore",
+      "location": "Mouza Niaz Beg, Lahore",
+      "approval_stage": "Final",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 4,
+      "scheme_name": "Abdallian Cooperative Housing Scheme Phase-Ii",
+      "status": "Approved",
+      "mauza": "Mal",
+      "location": "Mal",
+      "approval_stage": "Technically Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 5,
+      "scheme_name": "Abdullah Garden Lsd,",
+      "status": "Approved",
+      "mauza": "Rakh Chabeel",
+      "location": "Rakh Chabeel",
+      "approval_stage": "Tma Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 6,
+      "scheme_name": "Abid Town",
+      "status": "Approved",
+      "mauza": "Ajudia Pur, M.a Johar Town, Lahore",
+      "location": "Ajudia Pur, M.a Johar Town, Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 7,
+      "scheme_name": "Abuzar Housing Scheme",
+      "status": "Approved",
+      "mauza": "Mouza Niaz Baig, Lahore",
+      "location": "Mouza Niaz Baig, Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 8,
+      "scheme_name": "Accounts Group Officers Co-Opertaive Housing Society (gul E Daman)",
+      "status": "Approved",
+      "mauza": "Bagrian & Dharamchand",
+      "location": "Bagrian & Dharamchand",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 9,
+      "scheme_name": "Agrics Town Ph-I",
+      "status": "Approved",
+      "mauza": "Mouza Rakh Khamba",
+      "location": "Mouza Rakh Khamba",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 10,
+      "scheme_name": "Agrics Town Ph-Ii",
+      "status": "Approved",
+      "mauza": "Mouza Rakh Khamba",
+      "location": "Mouza Rakh Khamba",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 11,
+      "scheme_name": "Agrics Town Ph-Iii",
+      "status": "Approved",
+      "mauza": "Mouza Rakh Khamba",
+      "location": "Mouza Rakh Khamba",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 12,
+      "scheme_name": "Ahbab Cooperative Housing Society",
+      "status": "Approved",
+      "mauza": "Mouza Niaz Beg, Lahore",
+      "location": "Mouza Niaz Beg, Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 13,
+      "scheme_name": "Ahmad Garden Lsd",
+      "status": "Approved",
+      "mauza": "Rampura Jageer And Chawk Rampura",
+      "location": "Rampura Jageer And Chawk Rampura",
+      "approval_stage": "Tma Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 14,
+      "scheme_name": "Ahmed Housing Scheme",
+      "status": "Approved",
+      "mauza": "Mouza Niaz Baig, Lahore",
+      "location": "Mouza Niaz Baig, Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 15,
+      "scheme_name": "Ahsan Park Housing Scheme",
+      "status": "Approved",
+      "mauza": "Julkey",
+      "location": "Julkey",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 16,
+      "scheme_name": "Airline Housing Society",
+      "status": "Approved",
+      "mauza": "Mouza Rakh Khamba, Lahore",
+      "location": "Mouza Rakh Khamba, Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 17,
+      "scheme_name": "Aitchison College Staff Cooperative Housing Society",
+      "status": "Approved",
+      "mauza": "Mouza Niaz Beg, Lahore",
+      "location": "Mouza Niaz Beg, Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 18,
+      "scheme_name": "Akhtar State",
+      "status": "Approved",
+      "mauza": "Attari Saroba",
+      "location": "Attari Saroba",
+      "approval_stage": "Final Approval Granted",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 19,
+      "scheme_name": "Al Hafeez Garden (ibrahim Block)",
+      "status": "Approved",
+      "mauza": "Manawan",
+      "location": "Manawan",
+      "approval_stage": "Tma Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 20,
+      "scheme_name": "Al Hamad Garden",
+      "status": "Approved",
+      "mauza": "Ameerpura",
+      "location": "Ameerpura",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 21,
+      "scheme_name": "Al Hamra Town",
+      "status": "Approved",
+      "mauza": "Mouza Rakh Khamba",
+      "location": "Mouza Rakh Khamba",
+      "approval_stage": "Technically Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 22,
+      "scheme_name": "Al Jannat Town",
+      "status": "Approved",
+      "mauza": "Mouza Rakh Khamba",
+      "location": "Mouza Rakh Khamba",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 23,
+      "scheme_name": "Al Kareem Garden",
+      "status": "Approved",
+      "mauza": "Kot Dhoni Chand",
+      "location": "Kot Dhoni Chand",
+      "approval_stage": "Tma Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 24,
+      "scheme_name": "Al Noor Housing Society",
+      "status": "Approved",
+      "mauza": "Mouza Niaz Baig",
+      "location": "Mouza Niaz Baig",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 25,
+      "scheme_name": "Al Rehama Garden Phase-Iv",
+      "status": "Approved",
+      "mauza": "Manawan",
+      "location": "Manawan",
+      "approval_stage": "Tma Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 26,
+      "scheme_name": "Al-Ahmad Garden Lsd,",
+      "status": "Approved",
+      "mauza": "Rampura Jageer",
+      "location": "Rampura Jageer",
+      "approval_stage": "Tma Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 27,
+      "scheme_name": "Al-Asar Housing Scheme",
+      "status": "Approved",
+      "mauza": "Mouza Manak",
+      "location": "Mouza Manak",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 28,
+      "scheme_name": "Al-Ghani Garden",
+      "status": "Approved",
+      "mauza": "Mouza Rakh Chabeel",
+      "location": "Mouza Rakh Chabeel",
+      "approval_stage": "Tma Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 29,
+      "scheme_name": "Al-Hafeez Garden Phase-Ii (revised)",
+      "status": "Approved",
+      "mauza": "Manawan, Rampura Jagir, Jallo, Khaira",
+      "location": "Manawan, Rampura Jagir, Jallo, Khaira",
+      "approval_stage": "Revised Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 30,
+      "scheme_name": "Al-Hamd Town Lsd",
+      "status": "Approved",
+      "mauza": "Sadhoki",
+      "location": "Sadhoki",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 31,
+      "scheme_name": "Al-Hamra Town",
+      "status": "Approved",
+      "mauza": "Mouza Rakh Khamba, Lahore",
+      "location": "Mouza Rakh Khamba, Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 32,
+      "scheme_name": "Al-Kabir Town",
+      "status": "Approved",
+      "mauza": "Janjaty",
+      "location": "Janjaty",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 33,
+      "scheme_name": "Al-Karam Lsd (1st Part)",
+      "status": "Approved",
+      "mauza": "Manga Ottar",
+      "location": "Manga Ottar",
+      "approval_stage": "Approved From Tma",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 34,
+      "scheme_name": "Al-Karam Lsd (2nd Part).",
+      "status": "Approved",
+      "mauza": "Manga Ottar",
+      "location": "Manga Ottar",
+      "approval_stage": "Approved From Tma",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 35,
+      "scheme_name": "Al-Karam Lsd (3rd Part)",
+      "status": "Approved",
+      "mauza": "Manga Ottar",
+      "location": "Manga Ottar",
+      "approval_stage": "Approved From Tma",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 36,
+      "scheme_name": "Al-Karam Lsd (4rth Part)",
+      "status": "Approved",
+      "mauza": "Manga Ottar",
+      "location": "Manga Ottar",
+      "approval_stage": "Approved From Tma",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 37,
+      "scheme_name": "Al-Kareem City (ashrafi Town)",
+      "status": "Approved",
+      "mauza": "Rakh Paji",
+      "location": "Rakh Paji",
+      "approval_stage": "Technically Approved (final Approval Is Not Issued Yet)",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 38,
+      "scheme_name": "Al-Karim Garden Ph Ii Lsd",
+      "status": "Approved",
+      "mauza": "Taij Garh",
+      "location": "Taij Garh",
+      "approval_stage": "Tma Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 39,
+      "scheme_name": "Al-Qadir City",
+      "status": "Approved",
+      "mauza": "Mouza Manga Otar And Tarera",
+      "location": "Mouza Manga Otar And Tarera",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 40,
+      "scheme_name": "Al-Rahim Garden Ph Iv Lsd",
+      "status": "Approved",
+      "mauza": "Rampura Jageer",
+      "location": "Rampura Jageer",
+      "approval_stage": "Tma Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 41,
+      "scheme_name": "Al-Rehman Garden Ph-Iii Lsd",
+      "status": "Approved",
+      "mauza": "Kot Dhoni Chand",
+      "location": "Kot Dhoni Chand",
+      "approval_stage": "Tma Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 42,
+      "scheme_name": "Al-Rehman Garden Ph-Vi Lsd",
+      "status": "Approved",
+      "mauza": "Kot Dhoni Chand",
+      "location": "Kot Dhoni Chand",
+      "approval_stage": "Tma Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 43,
+      "scheme_name": "Al-Rehmat Housing Scheme",
+      "status": "Approved",
+      "mauza": "Kot Lakhpat",
+      "location": "Kot Lakhpat",
+      "approval_stage": "Technically Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 44,
+      "scheme_name": "Ali Housing Land Subdivision",
+      "status": "Approved",
+      "mauza": "Mohlanwal",
+      "location": "Mohlanwal",
+      "approval_stage": "Technically Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 45,
+      "scheme_name": "Ali Town",
+      "status": "Approved",
+      "mauza": "Mouza Niaz Baig, Lahore",
+      "location": "Mouza Niaz Baig, Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 46,
+      "scheme_name": "Alia Town Housing Scheme",
+      "status": "Approved",
+      "mauza": "Mehmood Boti",
+      "location": "Mehmood Boti",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 47,
+      "scheme_name": "Alpha Coop. Housing Society",
+      "status": "Approved",
+      "mauza": "Mouza Niaz Baig, Lahore",
+      "location": "Mouza Niaz Baig, Lahore",
+      "approval_stage": "Final",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 48,
+      "scheme_name": "Amaad Garden",
+      "status": "Approved",
+      "mauza": "Kahna Nau",
+      "location": "Kahna Nau",
+      "approval_stage": "Tma Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 49,
+      "scheme_name": "Amalgamated Scheme (eden Abad, Eden Abad Ext. & Eden Abad Ext A+b",
+      "status": "Approved",
+      "mauza": "Halloki & Janjaty",
+      "location": "Halloki & Janjaty",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 50,
+      "scheme_name": "Anchorage Lahore",
+      "status": "Approved",
+      "mauza": "Jia Baga",
+      "location": "Jia Baga",
+      "approval_stage": "Technically Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 51,
+      "scheme_name": "Angoori Bagh Housing Scheme",
+      "status": "Approved",
+      "mauza": "Baghban Pura",
+      "location": "Baghban Pura",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 52,
+      "scheme_name": "Apex Residency",
+      "status": "Approved",
+      "mauza": "Mouza Niaz Baig, Lahore",
+      "location": "Mouza Niaz Baig, Lahore",
+      "approval_stage": "Final",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 53,
+      "scheme_name": "Architects Engineers Housing Society",
+      "status": "Approved",
+      "mauza": "Mouza Rakh Khamba, Raiwind Road, Lahore",
+      "location": "Mouza Rakh Khamba, Raiwind Road, Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 54,
+      "scheme_name": "Ark Villas",
+      "status": "Approved",
+      "mauza": "Mauza Rakha Khamba, Raiwind Road, Lahore",
+      "location": "Mauza Rakha Khamba, Raiwind Road, Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 55,
+      "scheme_name": "Army Welfar Trust Ph-I",
+      "status": "Approved",
+      "mauza": "Mouza Rakhpura",
+      "location": "Mouza Rakhpura",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 56,
+      "scheme_name": "Army Welfare Trust Phase-Ii (awt Ph-Ii)",
+      "status": "Approved",
+      "mauza": "Asal Lakhowal, Ramkot, & Janjaty",
+      "location": "Asal Lakhowal, Ramkot, & Janjaty",
+      "approval_stage": "2nd Revised Layout Plan Is Technically Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 57,
+      "scheme_name": "Ashraf Gardens Land Sub-Division",
+      "status": "Approved",
+      "mauza": "Burhanpura",
+      "location": "Burhanpura",
+      "approval_stage": "Approved From Tma",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 58,
+      "scheme_name": "Audit & Accounts Cooperative Housing Society",
+      "status": "Approved",
+      "mauza": "Sadhoki",
+      "location": "Sadhoki",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 59,
+      "scheme_name": "Avecina City (pakistan Medical Town)",
+      "status": "Approved",
+      "mauza": "Tarogill",
+      "location": "Tarogill",
+      "approval_stage": "Approval In 1992",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 60,
+      "scheme_name": "Awaisia Town",
+      "status": "Approved",
+      "mauza": "Sattokatla",
+      "location": "Sattokatla",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 61,
+      "scheme_name": "Awan Coop. Housing Scheme",
+      "status": "Approved",
+      "mauza": "Mouza Niaz Baig, Lahore",
+      "location": "Mouza Niaz Baig, Lahore",
+      "approval_stage": "Final",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 62,
+      "scheme_name": "Ayoubia Town",
+      "status": "Approved",
+      "mauza": "Ajudia Pur, M.a Johar Town, Lahore",
+      "location": "Ajudia Pur, M.a Johar Town, Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 63,
+      "scheme_name": "Azam Gardens",
+      "status": "Approved",
+      "mauza": "Mouza Hanjarwal Multan Road Lahore",
+      "location": "Mouza Hanjarwal Multan Road Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 64,
+      "scheme_name": "Azizia Town",
+      "status": "Approved",
+      "mauza": "Khamba",
+      "location": "Khamba",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 65,
+      "scheme_name": "Bahria Orchard Phase Iii",
+      "status": "Approved",
+      "mauza": "Mouza Paji And Manak",
+      "location": "Mouza Paji And Manak",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 66,
+      "scheme_name": "Bahria Orchards Phase-I",
+      "status": "Approved",
+      "mauza": "Paji And Raiwind",
+      "location": "Paji And Raiwind",
+      "approval_stage": "Approved By Tma In 2009",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 67,
+      "scheme_name": "Bahria Town Sector A, B, C",
+      "status": "Approved",
+      "mauza": "Mouza Marakah, Jaliana, Bhalai Gill, Muqadam Singh, Rakh Sultankey & Tarogill",
+      "location": "Mouza Marakah, Jaliana, Bhalai Gill, Muqadam Singh, Rakh Sultankey & Tarogill",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 68,
+      "scheme_name": "Bahria Town Sector-D",
+      "status": "Approved",
+      "mauza": "Maraka, Jaliana, Bhalaigil And Rakh Sultankey",
+      "location": "Maraka, Jaliana, Bhalaigil And Rakh Sultankey",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 69,
+      "scheme_name": "Bankers Avenue Cooperative Housing Scheme",
+      "status": "Approved",
+      "mauza": "Dera Chahal, Karbath",
+      "location": "Dera Chahal, Karbath",
+      "approval_stage": "Final",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 70,
+      "scheme_name": "Bankers Co-Operative Housing Scheme",
+      "status": "Approved",
+      "mauza": "Kamahan",
+      "location": "Kamahan",
+      "approval_stage": "Tma Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 71,
+      "scheme_name": "Bankers Cooperative Housing Society Block C-I",
+      "status": "Approved",
+      "mauza": "Kamahan",
+      "location": "Kamahan",
+      "approval_stage": "Technically Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 72,
+      "scheme_name": "Beacon House Estate Housing Scheme",
+      "status": "Approved",
+      "mauza": "Mouza Asal Lakhowal, Tarogil & Janjaty",
+      "location": "Mouza Asal Lakhowal, Tarogil & Janjaty",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 73,
+      "scheme_name": "Bilal Town",
+      "status": "Approved",
+      "mauza": "Attokay Awan, Dogaich And Natt",
+      "location": "Attokay Awan, Dogaich And Natt",
+      "approval_stage": "Technical Approval By Local Government/Zila Council",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 74,
+      "scheme_name": "Bismillah Housing Scheme",
+      "status": "Approved",
+      "mauza": "Rampur Jageer And Attokey Awan",
+      "location": "Rampur Jageer And Attokey Awan",
+      "approval_stage": "Approved By Union Council",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 75,
+      "scheme_name": "Blue Town Housing Scheme Phase-I",
+      "status": "Approved",
+      "mauza": "Tarerah",
+      "location": "Tarerah",
+      "approval_stage": "Final Approval Granted On 23.12.2021",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 76,
+      "scheme_name": "Blue Water Lsd (also Known As Hamdan Life)",
+      "status": "Approved",
+      "mauza": "Jaliana",
+      "location": "Jaliana",
+      "approval_stage": "Technically Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 77,
+      "scheme_name": "Bor Society",
+      "status": "Approved",
+      "mauza": "Mouza Dhana Singh Wala, Lahore",
+      "location": "Mouza Dhana Singh Wala, Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 78,
+      "scheme_name": "Campus Colony",
+      "status": "Approved",
+      "mauza": "Mouza Joggen Pura, Lahore",
+      "location": "Mouza Joggen Pura, Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 79,
+      "scheme_name": "Campus View Town",
+      "status": "Approved",
+      "mauza": "M.a Johar Town, Lahore",
+      "location": "M.a Johar Town, Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 80,
+      "scheme_name": "Canal Berg Housing Scheme",
+      "status": "Approved",
+      "mauza": "Mouza Niaz Baig, Lahore",
+      "location": "Mouza Niaz Baig, Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 81,
+      "scheme_name": "Canal Forts Housing Scheme",
+      "status": "Approved",
+      "mauza": "Manawan",
+      "location": "Manawan",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 82,
+      "scheme_name": "Canal Forts-Ii Housing Scheme",
+      "status": "Approved",
+      "mauza": "Khaira",
+      "location": "Khaira",
+      "approval_stage": "Technically Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 83,
+      "scheme_name": "Canal View Housing Scheme",
+      "status": "Approved",
+      "mauza": "Mouza Niaz Baig, Lahore",
+      "location": "Mouza Niaz Baig, Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 84,
+      "scheme_name": "Canal Villas Lsd",
+      "status": "Approved",
+      "mauza": "Rakh Khamba",
+      "location": "Rakh Khamba",
+      "approval_stage": "Technically Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 85,
+      "scheme_name": "Central Boulevard (revised)",
+      "status": "Approved",
+      "mauza": "Asal Suleman",
+      "location": "Asal Suleman",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 86,
+      "scheme_name": "Central Boulevard Housing Scheme",
+      "status": "Approved",
+      "mauza": "Asal Suleman",
+      "location": "Asal Suleman",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 87,
+      "scheme_name": "Central City Housing Scheme (revised Layout Plan)",
+      "status": "Approved",
+      "mauza": "Raiwind",
+      "location": "Raiwind",
+      "approval_stage": "Technical Approval Of Revised Layout Plan M&e/5174 Dated 14.10.2024",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 88,
+      "scheme_name": "Central Cottages Land Subdivision",
+      "status": "Approved",
+      "mauza": "Baddoki & Asal Suleman",
+      "location": "Baddoki & Asal Suleman",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 89,
+      "scheme_name": "Central Government Employees House Building Cooperative Housing Society",
+      "status": "Approved",
+      "mauza": "Mauza Pindi, Lahore",
+      "location": "Mauza Pindi, Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 90,
+      "scheme_name": "Central Park Housing Scheme Phase-Iii",
+      "status": "Approved",
+      "mauza": "Mouza Atto Asal, Ladhekey Bhullar",
+      "location": "Mouza Atto Asal, Ladhekey Bhullar",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 91,
+      "scheme_name": "Central Park Phase-Ii Housing Scheme",
+      "status": "Approved",
+      "mauza": "Baddoki & Asal Suleman",
+      "location": "Baddoki & Asal Suleman",
+      "approval_stage": "Final Approval Granted On 24.09.2021",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 92,
+      "scheme_name": "Central Park Phase-Ii (revised)",
+      "status": "Approved",
+      "mauza": "Baddoki And Asal Suleman",
+      "location": "Baddoki And Asal Suleman",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 93,
+      "scheme_name": "Ch Khushi Muhammad",
+      "status": "Approved",
+      "mauza": "Mouza Niaz Baig, Lahore",
+      "location": "Mouza Niaz Baig, Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 94,
+      "scheme_name": "Chahal Homes",
+      "status": "Approved",
+      "mauza": "Mouza Chandrai, Off Ferozpur Road, Lahore",
+      "location": "Mouza Chandrai, Off Ferozpur Road, Lahore",
+      "approval_stage": "Final Approval Granted",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 95,
+      "scheme_name": "China Town Housing Scheme",
+      "status": "Approved",
+      "mauza": "Mouza Halloki",
+      "location": "Mouza Halloki",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 96,
+      "scheme_name": "Chinar Bagh For The Greater Lahore Cooperative Housing Society Ltd.",
+      "status": "Approved",
+      "mauza": "Mouza Khana Nepal",
+      "location": "Mouza Khana Nepal",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 97,
+      "scheme_name": "Chinar Bagh For The Greater Lahore Cooperative Housing Society Phase-Ii",
+      "status": "Approved",
+      "mauza": "Rakh Rai",
+      "location": "Rakh Rai",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 98,
+      "scheme_name": "Chinar Courts Farm Hs",
+      "status": "Approved",
+      "mauza": "Janjaty & Tarogill",
+      "location": "Janjaty & Tarogill",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 99,
+      "scheme_name": "City Park Housing Scheme",
+      "status": "Approved",
+      "mauza": "Manga",
+      "location": "Manga",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 100,
+      "scheme_name": "City Star Residencia",
+      "status": "Approved",
+      "mauza": "Mouza Chung Panjgraen, Lahore",
+      "location": "Mouza Chung Panjgraen, Lahore",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 101,
+      "scheme_name": "Class-Iv Housing Scheme",
+      "status": "Approved",
+      "mauza": "Mouza Ajhudiapur, Lahore",
+      "location": "Mouza Ajhudiapur, Lahore",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 102,
+      "scheme_name": "Classic Homes",
+      "status": "Approved",
+      "mauza": "Jathol",
+      "location": "Jathol",
+      "approval_stage": "Final Approval",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 103,
+      "scheme_name": "Damaan City",
+      "status": "Approved",
+      "mauza": "Maraka",
+      "location": "Maraka",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 104,
+      "scheme_name": "Daman City",
+      "status": "Approved",
+      "mauza": "Mouza Maraka, Lahore",
+      "location": "Mouza Maraka, Lahore",
+      "approval_stage": "Technical Approval Granted Dated 13-06-2020 Final Approval Is Pending",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 105,
+      "scheme_name": "Dawood Residency",
+      "status": "Approved",
+      "mauza": "Mouza Jaliana",
+      "location": "Mouza Jaliana",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 106,
+      "scheme_name": "Dilkusha Housing Society",
+      "status": "Approved",
+      "mauza": "Mouza Kot Lakhpat, Lahore",
+      "location": "Mouza Kot Lakhpat, Lahore",
+      "approval_stage": "Final",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 107,
+      "scheme_name": "Dream Avenue Land Sub-Division",
+      "status": "Approved",
+      "mauza": "Ameerpura",
+      "location": "Ameerpura",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 108,
+      "scheme_name": "Dream Gardens (monnoo Housing Estate Phase-I)",
+      "status": "Approved",
+      "mauza": "Mouza Fateh Singhwala",
+      "location": "Mouza Fateh Singhwala",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 109,
+      "scheme_name": "Dream Gardens Housing Scheme Phase-Ii",
+      "status": "Approved",
+      "mauza": "Mouza Fateh Singhwala",
+      "location": "Mouza Fateh Singhwala",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 110,
+      "scheme_name": "Dream Gardens Phase-Ii Extension",
+      "status": "Approved",
+      "mauza": "Jaliana",
+      "location": "Jaliana",
+      "approval_stage": "Technically Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 111,
+      "scheme_name": "Dream Housing",
+      "status": "Approved",
+      "mauza": "Mouza Rai, Lahore",
+      "location": "Mouza Rai, Lahore",
+      "approval_stage": "Technical Approval Granted Dated 29-03-2021 Final Approval Is Pending",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 112,
+      "scheme_name": "Dream View Lsd",
+      "status": "Approved",
+      "mauza": "Sadhoki",
+      "location": "Sadhoki",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 113,
+      "scheme_name": "Dream Villas",
+      "status": "Approved",
+      "mauza": "Khamba",
+      "location": "Khamba",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 114,
+      "scheme_name": "Dubai City Land Sub-Division.",
+      "status": "Approved",
+      "mauza": "Mouza Burhanpura",
+      "location": "Mouza Burhanpura",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 115,
+      "scheme_name": "Dubai Town",
+      "status": "Approved",
+      "mauza": "Bhopatian",
+      "location": "Bhopatian",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 116,
+      "scheme_name": "E. B. Lands Housing Scheme",
+      "status": "Approved",
+      "mauza": "Mouza Niaz Baig, Lahore",
+      "location": "Mouza Niaz Baig, Lahore",
+      "approval_stage": "N/A",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 117,
+      "scheme_name": "Eastern Homes",
+      "status": "Approved",
+      "mauza": "Mouza Khamba, Lahore",
+      "location": "Mouza Khamba, Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 118,
+      "scheme_name": "Eastern Housing Scheme",
+      "status": "Approved",
+      "mauza": "Lakho Der",
+      "location": "Lakho Der",
+      "approval_stage": "Technically Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 119,
+      "scheme_name": "Eden Abad Extension A+b Housing Scheme",
+      "status": "Approved",
+      "mauza": "Mouza Janjatay",
+      "location": "Mouza Janjatay",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 120,
+      "scheme_name": "Eden Abad Extension Housing Scheme",
+      "status": "Approved",
+      "mauza": "Mouza Halloki",
+      "location": "Mouza Halloki",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 121,
+      "scheme_name": "Eden Abad Housing Scheme",
+      "status": "Approved",
+      "mauza": "Mouza Halloki",
+      "location": "Mouza Halloki",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 122,
+      "scheme_name": "Eden Abad Phase-Ii Housing Scheme",
+      "status": "Approved",
+      "mauza": "Mouza Sadhkoi",
+      "location": "Mouza Sadhkoi",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 123,
+      "scheme_name": "Eden Boulevard Housing Scheme",
+      "status": "Approved",
+      "mauza": "Bhagrian & Dharam Chand",
+      "location": "Bhagrian & Dharam Chand",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 124,
+      "scheme_name": "Eden Canal Villas Ph-I",
+      "status": "Approved",
+      "mauza": "Mouza Amarkot",
+      "location": "Mouza Amarkot",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 125,
+      "scheme_name": "Eden Garden Extension Housing Scheme",
+      "status": "Approved",
+      "mauza": "Dullu Khurd, Dullu Klan",
+      "location": "Dullu Khurd, Dullu Klan",
+      "approval_stage": "Technical Approval",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 126,
+      "scheme_name": "Eden Garden Housing Scheme",
+      "status": "Approved",
+      "mauza": "Mouza Gajjumatta And Dhulu Khurd",
+      "location": "Mouza Gajjumatta And Dhulu Khurd",
+      "approval_stage": "Technical Approval",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 127,
+      "scheme_name": "Eden Lane Villas Ph-I",
+      "status": "Approved",
+      "mauza": "Mouza Bhubtian",
+      "location": "Mouza Bhubtian",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 128,
+      "scheme_name": "Eden Palace Villas",
+      "status": "Approved",
+      "mauza": "Mouza Rakh Khamba, Lahore",
+      "location": "Mouza Rakh Khamba, Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 129,
+      "scheme_name": "Eden Park Farm Housing Scheme",
+      "status": "Approved",
+      "mauza": "Mouza Tukra Alam Shah, Kot Fateh Singh, Kot Jeewan Mal Chak No.62",
+      "location": "Mouza Tukra Alam Shah, Kot Fateh Singh, Kot Jeewan Mal Chak No.62",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 130,
+      "scheme_name": "Eden Place",
+      "status": "Approved",
+      "mauza": "Kaacha",
+      "location": "Kaacha",
+      "approval_stage": "Final Approval Granted",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 131,
+      "scheme_name": "Eden Residencia",
+      "status": "Approved",
+      "mauza": "Dharamchand",
+      "location": "Dharamchand",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 132,
+      "scheme_name": "Education City Housing Scheme,",
+      "status": "Approved",
+      "mauza": "Rakh Ladheke",
+      "location": "Rakh Ladheke",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 133,
+      "scheme_name": "Elite Homes Land Sub-Division",
+      "status": "Approved",
+      "mauza": "Kahna Nahu",
+      "location": "Kahna Nahu",
+      "approval_stage": "Approved From Tma",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 134,
+      "scheme_name": "Engineering University",
+      "status": "Approved",
+      "mauza": "Sadhoki And Sattokatla",
+      "location": "Sadhoki And Sattokatla",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 135,
+      "scheme_name": "Etihad Town Housing Scheme",
+      "status": "Approved",
+      "mauza": "Mouza Rakh Khamba & Ameerpura, Lahore",
+      "location": "Mouza Rakh Khamba & Ameerpura, Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 136,
+      "scheme_name": "Etihad Town Phase Iv Housing Scheme",
+      "status": "Approved",
+      "mauza": "Asal Suleman",
+      "location": "Asal Suleman",
+      "approval_stage": "Technically Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 137,
+      "scheme_name": "Etihad Town Premier Enclave Housing Scheme",
+      "status": "Approved",
+      "mauza": "Rakh Khamba And Ameerpura",
+      "location": "Rakh Khamba And Ameerpura",
+      "approval_stage": "Technically Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 138,
+      "scheme_name": "Ever Green Housing Scheme",
+      "status": "Approved",
+      "mauza": "Mouza Paji, Rakh Judu Dhir & Judu Dhir",
+      "location": "Mouza Paji, Rakh Judu Dhir & Judu Dhir",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 139,
+      "scheme_name": "Expo Avenue Land Sub-Division",
+      "status": "Approved",
+      "mauza": "Mauza Niaz Baig, Lahore",
+      "location": "Mauza Niaz Baig, Lahore",
+      "approval_stage": "Final",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 140,
+      "scheme_name": "Fareeda Raeesa Cottages",
+      "status": "Approved",
+      "mauza": "Ameerpura",
+      "location": "Ameerpura",
+      "approval_stage": "Technically Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 141,
+      "scheme_name": "Farooq Avenue",
+      "status": "Approved",
+      "mauza": "Mouza Dhana Singh Wala, Lahore",
+      "location": "Mouza Dhana Singh Wala, Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 142,
+      "scheme_name": "Fateh Villas Land Sub Division",
+      "status": "Approved",
+      "mauza": "Mouza Chandrai",
+      "location": "Mouza Chandrai",
+      "approval_stage": "Final Approval",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 143,
+      "scheme_name": "Fazaia Housing Scheme Phase-I",
+      "status": "Approved",
+      "mauza": "Janjaty, Kot Jewan Mall And Bhalai Gill",
+      "location": "Janjaty, Kot Jewan Mall And Bhalai Gill",
+      "approval_stage": "Technically Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 144,
+      "scheme_name": "Fazaia Housing Scheme Phase-Ii",
+      "status": "Approved",
+      "mauza": "Mouza Mal & Bhai Kot",
+      "location": "Mouza Mal & Bhai Kot",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 145,
+      "scheme_name": "Fazal Elahi Housing Scheme",
+      "status": "Approved",
+      "mauza": "Sattokatla",
+      "location": "Sattokatla",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 146,
+      "scheme_name": "Formanites Housing Phase-I & Ii",
+      "status": "Approved",
+      "mauza": "Kamahan, Jaythol, Leil, Wadahwah",
+      "location": "Kamahan, Jaythol, Leil, Wadahwah",
+      "approval_stage": "Technical Approval",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 147,
+      "scheme_name": "G.m. Riaz (land Subdivision)",
+      "status": "Approved",
+      "mauza": "Mouza Niaz Baig, Lahore",
+      "location": "Mouza Niaz Baig, Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 148,
+      "scheme_name": "General Sher Ali Khan Housing Society",
+      "status": "Approved",
+      "mauza": "Dhana Singh Wala, Lahore",
+      "location": "Dhana Singh Wala, Lahore",
+      "approval_stage": "Finally Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 149,
+      "scheme_name": "Ghalib Homes",
+      "status": "Approved",
+      "mauza": "Rakh Khamba",
+      "location": "Rakh Khamba",
+      "approval_stage": "Final Approval",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 150,
+      "scheme_name": "Ghaus Farm Housing Scheme",
+      "status": "Approved",
+      "mauza": "Mouza Rakh Judu Dhir",
+      "location": "Mouza Rakh Judu Dhir",
+      "approval_stage": "Approved",
+      "source_url": "https://lda.gop.pk/approved-schemes"
+    },
+    {
+      "sr_no": 1,
+      "scheme_name": "Sajid Garden HS",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "Mouza Tulspura, Canal Road, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 2,
+      "scheme_name": "GHANI BAGH",
+      "status": "Illegal",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 3,
+      "scheme_name": "Lahore Medical City Phase-I",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "Main UBD Canal Road, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 4,
+      "scheme_name": "AL GHANI GARDEN PHASE-II",
+      "status": "Illegal",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 5,
+      "scheme_name": "Sky Land Housing Scheme",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "G.T Road, Wahga Town, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 6,
+      "scheme_name": "Madni Housing Scheme",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "G.T Road, Wahga Town, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 7,
+      "scheme_name": "ABID GARDEN",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "Main UBD Canal Road, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 8,
+      "scheme_name": "Amir Town",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "Main UBD Canal Road, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 9,
+      "scheme_name": "Rizwan Garden",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "Main Canal Bank Road, Wahga Town, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 10,
+      "scheme_name": "AL-MAALIK GARDEN",
+      "status": "Illegal",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 11,
+      "scheme_name": "AL WAHAB GARDEN PHASE-III",
+      "status": "Illegal",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 12,
+      "scheme_name": "LAKHAN GARDEN",
+      "status": "Illegal",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 13,
+      "scheme_name": "Lahore Medical City Phase-III",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "Mouza Tulspura, Wahga Town, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 14,
+      "scheme_name": "Ashraf Garden Land Sub Division",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "Mouza Manawan, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 15,
+      "scheme_name": "GREEN LAND VALLEY",
+      "status": "Illegal",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 16,
+      "scheme_name": "SAFA ENCLAVE",
+      "status": "Illegal",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 17,
+      "scheme_name": "IMPERIAL SMART CITY PVT LTD",
+      "status": "Illegal",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 18,
+      "scheme_name": "Bashir Homes",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "near IEP Town Sector A, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 19,
+      "scheme_name": "Illegal Land Subdivision adjacent to Hakim Town",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "adjacent to Hakim Town, Khaira Distributory Road, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 20,
+      "scheme_name": "Al-Khaliq Residencia",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "Off Defence Road near Sadhoki Village, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 21,
+      "scheme_name": "Illegal Land Subdivision near IEP Town,",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "near IEP Town Sector A, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 22,
+      "scheme_name": "Al-Madina Avenue, Land Subdivision",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "Mouza Sattokatla, College Road, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 23,
+      "scheme_name": "Meraj Homes, Land Subdivision",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "Mouza Bagrian, Off Khaira Distributory Road, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 24,
+      "scheme_name": "Abdullah Garden",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "Main Bagrian Road, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 25,
+      "scheme_name": "Military Accounts Cooperative Housing Society",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "Mouza Bagrian, College Road, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 26,
+      "scheme_name": "Pine Enclave Phase-II",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "near IEP Town Sector A Extension, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 27,
+      "scheme_name": "Smart Enclave",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "Main Bagrian Road, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 28,
+      "scheme_name": "Rana Park",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "Khaira Distributory Road, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 29,
+      "scheme_name": "Peace Homes",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "Bagrian Dgram Chand, Off Khaira Distributory Road, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 30,
+      "scheme_name": "Illegal Farm Housing Scheme by Nadeem Arif",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "near F2 Block IEP Town Sector A Extension, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 31,
+      "scheme_name": "Ilegal Land Sub-Division Adjacet to OPF",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "Adjacet to OPF, Near Ameerpur Village, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 32,
+      "scheme_name": "Ilegal Land Sub-Division adjacet to Block E of OPF",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "adjacet to Block E of OPF, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 33,
+      "scheme_name": "Valencia Valley",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "Pine Avenue Road, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 34,
+      "scheme_name": "Pine Enclave",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "near IEP Town Sector A, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 35,
+      "scheme_name": "Roman Villas",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "Adjacent to Kahna Flyover, Defence Road, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 36,
+      "scheme_name": "A.M Homes",
+      "status": "Illegal",
+      "mauza": null,
+      "location": "near OPF, Lahore",
+      "approval_stage": null,
+      "illegal_status": "Active",
+      "remarks": null,
+      "source_url": "https://lda.gop.pk/illegal-schemes"
+    },
+    {
+      "sr_no": 1,
+      "scheme_name": "Aarya Nagar",
+      "status": "Regular",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "area": "107 Kanal",
+      "residential_plots": 72,
+      "plot_area": "9 Kanal",
+      "commercial_area": "0 Kanal",
+      "colonized": "90%",
+      "source_url": "https://lda.gop.pk/regular-schemes"
+    },
+    {
+      "sr_no": 2,
+      "scheme_name": "ALLAMA IQBAL TOWN",
+      "status": "Regular",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "area": "12800 Kanal",
+      "residential_plots": 13777,
+      "plot_area": "850 Kanal",
+      "commercial_area": "550 Kanal",
+      "colonized": "99%",
+      "source_url": "https://lda.gop.pk/regular-schemes"
+    },
+    {
+      "sr_no": 3,
+      "scheme_name": "Banobazar",
+      "status": "Regular",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "area": "7 Kanal",
+      "residential_plots": 153,
+      "plot_area": "0 Kanal",
+      "commercial_area": "0 Kanal",
+      "colonized": "99%",
+      "source_url": "https://lda.gop.pk/regular-schemes"
+    },
+    {
+      "sr_no": 4,
+      "scheme_name": "BEGUM PURA",
+      "status": "Regular",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "area": "15 Kanal",
+      "residential_plots": 30,
+      "plot_area": "0 Kanal",
+      "commercial_area": "0 Kanal",
+      "colonized": "0%",
+      "source_url": "https://lda.gop.pk/regular-schemes"
+    },
+    {
+      "sr_no": 5,
+      "scheme_name": "FAZLIA COLONY",
+      "status": "Regular",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "area": "88 Kanal",
+      "residential_plots": 16,
+      "plot_area": "0 Kanal",
+      "commercial_area": "0 Kanal",
+      "colonized": "0%",
+      "source_url": "https://lda.gop.pk/regular-schemes"
+    },
+    {
+      "sr_no": 6,
+      "scheme_name": "GUJJARPURA",
+      "status": "Regular",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "area": "213 Kanal",
+      "residential_plots": 10444,
+      "plot_area": "239 Kanal",
+      "commercial_area": "167 Kanal",
+      "colonized": "80%",
+      "source_url": "https://lda.gop.pk/regular-schemes"
+    },
+    {
+      "sr_no": 7,
+      "scheme_name": "GULSHAN-E-RAVI",
+      "status": "Regular",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "area": "4300 Kanal",
+      "residential_plots": 5391,
+      "plot_area": "0 Kanal",
+      "commercial_area": "0 Kanal",
+      "colonized": "90%",
+      "source_url": "https://lda.gop.pk/regular-schemes"
+    },
+    {
+      "sr_no": 8,
+      "scheme_name": "JUBILEE TOWN",
+      "status": "Regular",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "area": "4040 Kanal",
+      "residential_plots": 4283,
+      "plot_area": "282 Kanal",
+      "commercial_area": "272 Kanal",
+      "colonized": "65%",
+      "source_url": "https://lda.gop.pk/regular-schemes"
+    },
+    {
+      "sr_no": 9,
+      "scheme_name": "KASHMIR EGERTON ROAD",
+      "status": "Regular",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "area": "489 Kanal",
+      "residential_plots": 46,
+      "plot_area": "0 Kanal",
+      "commercial_area": "0 Kanal",
+      "colonized": "100%",
+      "source_url": "https://lda.gop.pk/regular-schemes"
+    },
+    {
+      "sr_no": 10,
+      "scheme_name": "LDA AVENUE-I",
+      "status": "Regular",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "area": "15795 Kanal",
+      "residential_plots": 13855,
+      "plot_area": "445 Kanal",
+      "commercial_area": "261 Kanal",
+      "colonized": "40%",
+      "source_url": "https://lda.gop.pk/regular-schemes"
+    },
+    {
+      "sr_no": 11,
+      "scheme_name": "MOHLANWAL",
+      "status": "Regular",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "area": "976 Kanal",
+      "residential_plots": 1424,
+      "plot_area": "61 Kanal",
+      "commercial_area": "11 Kanal",
+      "colonized": "50%",
+      "source_url": "https://lda.gop.pk/regular-schemes"
+    },
+    {
+      "sr_no": 12,
+      "scheme_name": "MUSTAFA TOWN",
+      "status": "Regular",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "area": "1991 Kanal",
+      "residential_plots": 2479,
+      "plot_area": "135 Kanal",
+      "commercial_area": "35 Kanal",
+      "colonized": "80%",
+      "source_url": "https://lda.gop.pk/regular-schemes"
+    },
+    {
+      "sr_no": 13,
+      "scheme_name": "NEW MUSLIM TOWN",
+      "status": "Regular",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "area": "2500 Kanal",
+      "residential_plots": 2869,
+      "plot_area": "85 Kanal",
+      "commercial_area": "30 Kanal",
+      "colonized": "100%",
+      "source_url": "https://lda.gop.pk/regular-schemes"
+    },
+    {
+      "sr_no": 14,
+      "scheme_name": "QUAID-E-AZAM TOWN (TOWNSHIP)",
+      "status": "Regular",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "area": "13500 Kanal",
+      "residential_plots": 14222,
+      "plot_area": "850 Kanal",
+      "commercial_area": "350 Kanal",
+      "colonized": "99%",
+      "source_url": "https://lda.gop.pk/regular-schemes"
+    },
+    {
+      "sr_no": 15,
+      "scheme_name": "RACHNA TOWN (FIROZWALA)",
+      "status": "Regular",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "area": "1000 Kanal",
+      "residential_plots": 1086,
+      "plot_area": "15 Kanal",
+      "commercial_area": "4 Kanal",
+      "colonized": "80%",
+      "source_url": "https://lda.gop.pk/regular-schemes"
+    },
+    {
+      "sr_no": 16,
+      "scheme_name": "SABZAZAR",
+      "status": "Regular",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "area": "3600 Kanal",
+      "residential_plots": 4502,
+      "plot_area": "135 Kanal",
+      "commercial_area": "30 Kanal",
+      "colonized": "90%",
+      "source_url": "https://lda.gop.pk/regular-schemes"
+    },
+    {
+      "sr_no": 17,
+      "scheme_name": "SAMANABAD",
+      "status": "Regular",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "area": "2300 Kanal",
+      "residential_plots": 2804,
+      "plot_area": "0 Kanal",
+      "commercial_area": "0 Kanal",
+      "colonized": "100%",
+      "source_url": "https://lda.gop.pk/regular-schemes"
+    },
+    {
+      "sr_no": 18,
+      "scheme_name": "SHAHDARA TOWN",
+      "status": "Regular",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "area": "1600 Kanal",
+      "residential_plots": 1896,
+      "plot_area": "0 Kanal",
+      "commercial_area": "0 Kanal",
+      "colonized": "90%",
+      "source_url": "https://lda.gop.pk/regular-schemes"
+    },
+    {
+      "sr_no": 19,
+      "scheme_name": "SHAN-E-MUSTAFA, SCHEME GUJJARPURA",
+      "status": "Regular",
+      "mauza": null,
+      "location": null,
+      "approval_stage": null,
+      "area": "0 Kanal",
+      "residential_plots": 10,
+      "plot_area": "0 Kanal",
+      "commercial_area": "0 Kanal",
+      "colonized": "90%",
+      "source_url": "https://lda.gop.pk/regular-schemes"
+    }
+  ]
 }

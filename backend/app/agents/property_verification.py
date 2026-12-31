@@ -21,6 +21,7 @@ REVIEW_THRESHOLD = 0.65  # 0.65 <= similarity < 0.85 -> needs manual review
 
 _STATUS_SCORES = {
     "Approved": 95,
+    "Regular": 95,
     "Under Process": 55,
     "Illegal": 5,
     "Not Found": 40,
@@ -75,9 +76,9 @@ def run(listing, schemes, data_source):
             f"(matched entry: '{match['scheme_name']}', similarity {similarity:.0%}). "
             "Buying here carries a serious risk of the scheme being sealed or demolished."
         )
-    elif badge == "Approved":
+    elif badge in ("Approved", "Regular"):
         explanation = (
-            f"The scheme matches '{match['scheme_name']}' on the LDA approved list "
+            f"The scheme matches '{match['scheme_name']}' on the LDA {badge.lower()} list "
             f"(similarity {similarity:.0%})."
         )
     elif badge == "Under Process":
