@@ -174,3 +174,23 @@ If Cloudflare box appears: wait, don't close the browser (same as Graana).
 Sandbox VM live run 31 Dec 2026: `ERR_TUNNEL_CONNECTION_FAILED` on search
 page 1 (proxy vs Chromium, same as LDA/Graana — not a Zameen block).
 0 records, no data file created. Parser unit-tested with fixtures.
+
+---
+
+# Loader — scraped data into the app DB (`load_listings.py`)
+
+Links portal/LDA JSON to the frontend/API. Seeded demo behaviour is
+unchanged unless this is run explicitly.
+
+```
+python ingestion/load_listings.py --dry-run          # report only
+python ingestion/load_listings.py --lda              # upsert portals + refresh LDA
+python ingestion/load_listings.py --db backend/proplistix.db
+```
+- Reads `data/graana_listings.json` / `data/zameen_listings.json` if present.
+- Idempotent upsert by `(source, source_listing_id)`; provenance stored
+  (`source`, `source_url`, `source_listing_id`, `fetched_at` columns added
+  by migration if missing). Invalid records (no title/price/size/id) skipped.
+- `--lda` replaces `lda_schemes` from `data/lda_schemes.json` in one go.
+- Note: portal listings have no amenity distances yet (`{}`), so the
+  Neighbourhood agent scores them low until Overpass (Sprint 2).
