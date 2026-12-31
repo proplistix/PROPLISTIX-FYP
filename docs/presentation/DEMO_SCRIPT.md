@@ -1,7 +1,7 @@
 # PROPLISTIX Phase 2 — Live Demo Script
 
 **Group F26DS013 · UCP BSDS FYP · Phase 2 jury presentation — 16 January 2027**
-(Document submission window: 5–7 January 2027. Project repository: https://github.com/proplistix/proplistix)
+(Document submission window: 5–7 January 2027. Project repository: https://github.com/proplistix/PROPLISTIX-FYP)
 Target: **5 minutes** live demo (compressible to 3, expandable to 7).
 Driver: **Usman** (mouse/keyboard). Narrator: **Zain**. Abdullah handles
 questions and time. Swap freely — but only one person drives.

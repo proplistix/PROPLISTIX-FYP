@@ -114,13 +114,24 @@ retrospectives for Sprints 3 & 4, SDP meeting report.
   Office email 03/09/2026, ACT-10) and is used in the SDS; no written
   Phase 1 SRS feedback was provided.
 - No presentation instructions/slides template; own 12-slide deck built.
-- GitHub: project account https://github.com/proplistix, public repo
-  https://github.com/proplistix/proplistix (initial commit only;
-  prototype push pending login to the project account, teammates then
-  added as collaborators). Zain https://github.com/ranazain26,
+- GitHub: project account https://github.com/proplistix, NEW public repo
+  https://github.com/proplistix/PROPLISTIX-FYP (created 31 Dec 2026 at
+  Zain's request; collaborator invites sent to all three, pending
+  acceptance; code push in progress via gh device-flow HTTPS auth —
+  VM network blocks SSH; generate a fresh device code only when Zain
+  says he is ready. Old proplistix/proplistix repo untouched).
+  Zain https://github.com/ranazain26,
   Usman https://github.com/Usman-0006,
   Abdullah https://github.com/M-Abdullah-Shahzad.
+- Resolved 31 Dec 2026: official LDA list URLs
+  (lda.gop.pk/approved-schemes, /illegal-schemes, /regular-schemes,
+  accessed 31 Dec 2026) and Finance Act 2026 rates (236K filer 1.25%,
+  non-filer 10.5/14.5/18.5%; 236C filer 2.75%, non-filer 11.5%; Punjab
+  stamp duty disputed 1% vs 2% urban — e-Stamp challan final; PLRA
+  e-registration 0.1% min PKR 3,600) — now in SDS references [1]/[8]
+  and Section 3.1.4; prototype seed data/rates remain labelled sample
+  until Sprint 1 import/config load. No Phase 2 feedback exists
+  (confirmed by Zain 31 Dec 2026) — nothing to insert.
 - Still open: submission format; SDP meeting entries + advisor
-  signatures; retrospective supervisor-presence confirmation; official
-  LDA list URLs (Sprint 1); Finance Act rate source (Sprint 1);
+  signatures; retrospective supervisor-presence confirmation;
   later Groq/Gemini API keys, email sender, hosting budget.

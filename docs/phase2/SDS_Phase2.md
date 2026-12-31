@@ -44,7 +44,7 @@ Version 1.0
 | Muhammad Usman Butt (L1F23BSDS0006) | Full-Stack Developer |
 | Muhammad Abdullah Shahzad (L1F23BSDS0083) | Scrum Master; Agentic & AI/ML Developer |
 
-> **Document status note:** This SDS describes the complete design of PROPLISTIX as specified in the Phase 1 SRS. At Phase 2 the implemented scope is a prototype vertical slice: the user interface, authentication, listings marketplace over seeded sample data, saved properties, and three working verification agents (Property Verification/LDA, Dynamic Taxation & Closing Costs, and Neighbourhood & Accessibility) coordinated by the Master Orchestrator into a partial Trust & Valuation Score. The remaining five worker agents are designed in full in this document and return an explicit "Unavailable" status in the prototype, in accordance with NFR-R1. Screenshots in Section 7 and test results in Section 9 are taken from the actual running prototype (31 December 2026); seeded/sample data is labelled as such wherever it appears. Phase 2 document submission is scheduled for 5–7 January 2027 with the jury presentation on 16 January 2027. The project GitHub repository is https://github.com/proplistix/proplistix (prototype code push pending login to the project account; see Section 9.1). A small number of items that only the team/FYP office can supply remain marked [PLACEHOLDER] (submission format, SDP meeting dates/signatures, supervisor-presence confirmation, official LDA list URLs).
+> **Document status note:** This SDS describes the complete design of PROPLISTIX as specified in the Phase 1 SRS. At Phase 2 the implemented scope is a prototype vertical slice: the user interface, authentication, listings marketplace over seeded sample data, saved properties, and three working verification agents (Property Verification/LDA, Dynamic Taxation & Closing Costs, and Neighbourhood & Accessibility) coordinated by the Master Orchestrator into a partial Trust & Valuation Score. The remaining five worker agents are designed in full in this document and return an explicit "Unavailable" status in the prototype, in accordance with NFR-R1. Screenshots in Section 7 and test results in Section 9 are taken from the actual running prototype (31 December 2026); seeded/sample data is labelled as such wherever it appears. Phase 2 document submission is scheduled for 5–7 January 2027 with the jury presentation on 16 January 2027. The project GitHub repository is https://github.com/proplistix/PROPLISTIX-FYP (new public repository created 31 December 2026; collaborator invitations sent to all three team members, pending acceptance; prototype code push in progress; see Section 9.1). A small number of items that only the team/FYP office can supply remain marked [PLACEHOLDER] (submission format, SDP meeting dates/signatures, supervisor-presence confirmation).
 
 ---
 
@@ -298,7 +298,7 @@ The back end is organised as a modular monolith. Each module owns its routes, se
 
 Each agent is an independent module implementing the contract in Section 3.4. Common rules: deterministic core logic separated from external calls so it is unit-testable with mocks; every result carries a 0–100 sub-score (where applicable), a plain-language explanation and a named data source (FR-18, NFR-U3); configuration (thresholds, weights, rates) is read from configuration, not hard-coded (NFR-M1).
 
-1. **Property Verification Agent (EP-04, US-09, FR-10) — prototype: implemented.** Normalises scheme/developer names (case, punctuation, common abbreviations such as "HS" for Housing Scheme), then fuzzy-matches against `lda_schemes` (approved / under process / illegal). Similarity at or above the configured threshold (default 0.85, per Phase 1 unit-test oracle) returns that status with the matched entry and list date; below threshold returns "Needs manual review" with the closest matches; no plausible match returns "Not Found". Sub-score mapping: Approved 100, Under Process 55, Not Found 35, Needs manual review 30, Illegal 0 (with critical warning and score cap, Section 3.3).
+1. **Property Verification Agent (EP-04, US-09, FR-10) — prototype: implemented.** Normalises scheme/developer names (case, punctuation, common abbreviations such as "HS" for Housing Scheme), then fuzzy-matches against `lda_schemes` (approved / under process / illegal). Similarity at or above the configured threshold (default 0.85, per Phase 1 unit-test oracle) returns that status with the matched entry and list date; below threshold returns "Needs manual review" with the closest matches; no plausible match returns "Not Found". Sub-score mapping: Approved 100, Under Process 55, Not Found 35, Needs manual review 30, Illegal 0 (with critical warning and score cap, Section 3.3). The official LDA lists are published at lda.gop.pk/approved-schemes, lda.gop.pk/illegal-schemes and lda.gop.pk/regular-schemes (accessed 31 December 2026; reference [1]); the prototype seed schemes are sample data, and import of the official lists is Sprint 1 work (US-09/US-24).
 2. **Developer Reputation Analyzer (EP-05, US-10, FR-11) — Sprint 3.** Collects public news/project-history items for the developer, summarises them with an LLM (Groq primary, Gemini fallback), and applies transparent scoring rules (delivered projects, delays, legal/news signals) to produce a 0–100 reliability score with reasons and source links. Results are cached per developer to respect free-tier LLM limits (risk R5).
 3. **Duplicate Listing Detector (EP-06, US-11, FR-12) — Sprint 2.** Embeds listing text into Qdrant; candidate duplicates must pass both a text-similarity threshold and metadata agreement (area, location distance via PostGIS, price band, property type) before being grouped in `duplicate_groups`. Same text with different size is explicitly not grouped (Phase 1 test oracle). Sub-score reflects listing uniqueness/transparency: no duplicates 100, decreasing with group size and price spread across duplicates.
 4. **Flood Risk Evaluator (EP-07, US-12, FR-13) — Sprint 3.** Samples elevation (DEM) and historical flood layers at the listing coordinates with GeoPandas/Shapely and returns an indicative Low/Medium/High level with a 0–100 sub-score (Low 90, Medium 55, High 20, adjusted by elevation percentile). Output is always labelled indicative (Phase 1 scope refinement; risk R7).
@@ -306,6 +306,15 @@ Each agent is an independent module implementing the contract in Section 3.4. Co
 6. **Neighbourhood & Accessibility Analyst (EP-09, US-14, FR-15) — prototype: implemented.** Queries OpenStreetMap Overpass for the nearest school, hospital, mosque, market and public-transport stop, computes PostGIS distances, converts each distance to a 0–100 sub-score with a decaying function, and combines them into a weighted Livability Index (0–100). Amenity results are cached in `amenity_cache` keyed by rounded coordinates (NFR-P5). A missing amenity within the search radius receives the lowest category sub-score without failing the agent.
 7. **Hyper-Local Price Predictor (EP-10, US-15, FR-16) — Sprint 2.** XGBoost regression trained on cleaned Lahore listings (features: area, property type, bedrooms/bathrooms, locality encoding, amenity distances, scheme status), tuned with Optuna, evaluated on a held-out test set with R², MAE and MAPE reported (NFR-A1, target R² > 0.80). Serving returns the estimate, a range, an over/fair/under-priced label at the ±15% band (Phase 1 acceptance criteria), SHAP-based main factors, and a low-confidence note for data-sparse localities. Sub-score is highest when asking price is near the estimate and decays with percentage deviation.
 8. **Dynamic Taxation & Closing Costs (EP-11, US-16, FR-17) — prototype: implemented.** Deterministic calculation of advance tax on purchase (Section 236K), advance tax on sale (Section 236C) and other configured duties/fees, using buyer/seller filer status and the rates currently stored in `tax_rates`, displaying the Finance Act year and the "estimates only" disclaimer. Sub-score reflects cost transparency/certainty: full configured rates available 100, reduced when any rate is missing/stale. (The sub-score does not reward low tax; it rewards a complete, current, explainable cost breakdown — see Section 3.3.)
+
+**Verified current rates (Finance Act 2026, effective 1 July 2026; reference [8]).** The prototype seed rates are sample values (labelled as such in the UI and Figure 15); the verified rates below are loaded into `tax_rates` as a Sprint 1 configuration update, which requires no code change because rates are configuration, not constants.
+
+| Component | Filer | Non-filer |
+|---|---|---|
+| Section 236K advance tax on purchase (buyer) | 1.25% flat | 10.5% (value up to PKR 5 crore); 14.5% (PKR 5–10 crore); 18.5% (above PKR 10 crore) |
+| Section 236C advance tax on sale (seller) | 2.75% flat | 11.5% flat |
+| Punjab stamp duty | Disputed in current sources: the Punjab Stamp (Amendment) Act 2026 is reported as 1% for urban and rural property, while the printed Stamp Act still shows 2% urban / 1% elsewhere. The system must not state either figure as settled; the e-Stamp challan amount is final. | Same |
+| PLRA e-registration | 0.1% (minimum PKR 3,600); ordinary mutation PKR 1,200; local transfer tax usually 1% | Same |
 
 ### 3.1.5 Master Orchestration Module (EP-12)
 
@@ -1271,7 +1280,7 @@ Buyer/seller filer-status selectors; itemised components (Section 236K purchase 
 
 ![Figure 15. Dynamic Taxation and Closing Costs card (prototype screenshot crop, sample rates)](figures/fig15-tax-card.png)
 
-*Figure 15. Taxes and Closing Costs as shown in the prototype report (crop of Figure 14): itemised Section 236K purchase tax, stamp duty and registration fee from the configurable rates table, buyer total, total including price, seller Section 236C estimate shown separately, and the estimates-only disclaimer (US-16). Rates are sample/prototype values pending verification against the current Finance Act.*
+*Figure 15. Taxes and Closing Costs as shown in the prototype report (crop of Figure 14): itemised Section 236K purchase tax, stamp duty and registration fee from the configurable rates table, buyer total, total including price, seller Section 236C estimate shown separately, and the estimates-only disclaimer (US-16). Rates shown are sample/prototype values; the verified Finance Act 2026 rates (Section 3.1.4, reference [8]) replace them in the Sprint 1 configuration update.*
 
 ### 7.3.6 Register and Login (US-01, US-02)
 
@@ -1391,7 +1400,7 @@ Integration order follows dependency: database schema and seed data first, then 
 
 ## 9.1 Version Control
 
-The team uses Git and GitHub with one shared project repository (`proplistix/proplistix`, https://github.com/proplistix/proplistix) under the separate project account https://github.com/proplistix. Every user story gets its own feature branch; changes reach `main` only through a reviewed pull request with passing GitHub Actions tests. Commit messages follow `feat|fix|test|docs|refactor: US-xx description`.
+The team uses Git and GitHub with one shared project repository (`proplistix/PROPLISTIX-FYP`, https://github.com/proplistix/PROPLISTIX-FYP) under the separate project account https://github.com/proplistix. Every user story gets its own feature branch; changes reach `main` only through a reviewed pull request with passing GitHub Actions tests. Commit messages follow `feat|fix|test|docs|refactor: US-xx description`.
 
 Example workflow: **US-02 User Login → `feature/US-02-login` → Commit → PR-02 → Review/Test → Merge to `main` → Done**
 
@@ -1400,7 +1409,7 @@ Example workflow: **US-02 User Login → `feature/US-02-login` → Commit → PR
 | **User Story ID** | US-01, US-02, US-05, US-06, US-07, US-09, US-14, US-16, US-17 (partial) | **Backlog IDs** | PB-01, PB-02, PB-11, PB-12, PB-13, PB-17, PB-18, PB-23, PB-26, PB-27, PB-28 |
 | **Assignees** | All three members (see branch table below) | **Priority** | High |
 | **Activity** | **What the team does** | **Example** |  |
-| Repository | One shared project repository with protected `main` | `proplistix/proplistix` (https://github.com/proplistix/proplistix) |  |
+| Repository | One shared project repository with protected `main` | `proplistix/PROPLISTIX-FYP` (https://github.com/proplistix/PROPLISTIX-FYP) |  |
 | Branch | One branch per user story/feature | `feature/US-02-login` |  |
 | Commit | Small, meaningful commits referencing the story ID | `feat: US-02 implement JWT login API` |  |
 | Pull Request | Completed feature submitted for review; Actions run tests | `PR-02: User Login` |  |
@@ -1408,7 +1417,7 @@ Example workflow: **US-02 User Login → `feature/US-02-login` → Commit → PR
 | Merge | Approved code merged into `main`; board card moved to Done | `PR-02 → main` |  |
 | Contribution | Visible commits and PRs from each member | Commits/PRs by Zain, Usman and Abdullah |  |
 
-**Prototype repository status (31 December 2026).** The prototype is under Git version control in a local repository on branch `main` with 7 commits following the story-ID convention:
+**Prototype repository status (31 December 2026).** The prototype is under Git version control in a local repository on branch `main` with 8 commits following the story-ID convention:
 
 | Commit | Message |
 |---|---|
@@ -1419,8 +1428,9 @@ Example workflow: **US-02 User Login → `feature/US-02-login` → Commit → PR
 | `f76ef60` | feat: US-05 marketplace UI, details, auth and verification report pages |
 | `8d5071a` | docs: README, demo script and Docker deployment shape |
 | `a8f39aa` | docs: Phase 2 UI screenshots from running prototype |
+| `299aa65` | docs: Phase 2 SDS, presentation, demo script and master plan |
 
-**GitHub accounts and repository status.** The project uses a separate project account, [github.com/proplistix](https://github.com/proplistix), with the public repository [github.com/proplistix/proplistix](https://github.com/proplistix/proplistix). Team accounts: Rana Muhammad Zain Zahid — [github.com/ranazain26](https://github.com/ranazain26); Muhammad Usman Butt — [github.com/Usman-0006](https://github.com/Usman-0006); Muhammad Abdullah Shahzad — [github.com/M-Abdullah-Shahzad](https://github.com/M-Abdullah-Shahzad). At the time of writing the public repository exists with an initial commit (README, `docs/`, `.env.example`, `.gitignore`); the prototype commits tabled above are in the team's local repository and their push to GitHub is pending login to the project account, after which the three team members will be added as collaborators. No pull-request or per-member contribution history is therefore claimed yet. From Sprint 1 the branch-per-story and reviewed-pull-request workflow above applies, with visible commits from all three members.
+**GitHub accounts and repository status.** The project uses a separate project account, [github.com/proplistix](https://github.com/proplistix), with the public repository [github.com/proplistix/PROPLISTIX-FYP](https://github.com/proplistix/PROPLISTIX-FYP), created on 31 December 2026 for this project. Team accounts: Rana Muhammad Zain Zahid — [github.com/ranazain26](https://github.com/ranazain26); Muhammad Usman Butt — [github.com/Usman-0006](https://github.com/Usman-0006); Muhammad Abdullah Shahzad — [github.com/M-Abdullah-Shahzad](https://github.com/M-Abdullah-Shahzad). Collaborator invitations have already been sent to all three team members and are pending their acceptance. At the time of writing the prototype commits tabled above are in the team's local repository and their push to the new GitHub repository is in progress; the repository is therefore not yet claimed to contain the code. No pull-request or per-member contribution history is therefore claimed yet. From Sprint 1 the branch-per-story and reviewed-pull-request workflow above applies, with visible commits from all three members.
 
 ![Figure 21. Git branching and pull-request workflow](figures/fig21-branching-workflow.png)
 
@@ -1565,7 +1575,7 @@ gantt
 
 # 14. References
 
-[1] Lahore Development Authority, "Illegal Housing Schemes" and approved/under-process scheme lists, LDA, Government of the Punjab. [Online]. Available: https://www.lda.gop.pk [PLACEHOLDER: add the exact official LDA list URLs and access dates when official lists are imported in Sprint 1; prototype seed schemes are sample data, not copied from the official lists.]
+[1] Lahore Development Authority, "Approved Schemes", "Illegal Schemes" and "Regular Schemes" lists, Government of the Punjab. [Online]. Available: https://lda.gop.pk/approved-schemes ; https://lda.gop.pk/illegal-schemes ; https://lda.gop.pk/regular-schemes [Accessed 31 Dec 2026]. Prototype seed schemes are sample data; official import is Sprint 1 (US-09/US-24).
 
 [2] K. Schwaber and J. Sutherland, "The Scrum Guide: The Definitive Guide to Scrum: The Rules of the Game," Nov. 2020. [Online]. Available: https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-US.pdf
 
@@ -1579,7 +1589,7 @@ gantt
 
 [7] Graana.com, Property portal. [Online]. Available: https://www.graana.com
 
-[8] Federal Board of Revenue, Pakistan, Official website (Income Tax Ordinance Sections 236C/236K and Finance Act provisions). [Online]. Available: https://www.fbr.gov.pk [PLACEHOLDER: add the specific Finance Act year and rate source when rates are verified in Sprint 1; prototype rates are sample values.]
+[8] Federal Board of Revenue, Pakistan, Finance Act 2026 (effective 1 July 2026): Income Tax Ordinance Section 236K advance tax on purchase — filer 1.25%, non-filer 10.5%/14.5%/18.5% by value slab; Section 236C advance tax on sale — filer 2.75%, non-filer 11.5%. [Online]. Available: https://www.fbr.gov.pk [Accessed 31 Dec 2026]. Punjab stamp duty is disputed between sources (1% reported under the Punjab Stamp (Amendment) Act 2026 vs 2% urban in the printed Stamp Act); the e-Stamp challan is final. PLRA e-registration 0.1% (minimum PKR 3,600). Prototype seed rates are sample values; verified rates are loaded in Sprint 1.
 
 [9] National Disaster Management Authority, Pakistan, Official website. [Online]. Available: https://www.ndma.gov.pk
 
@@ -1702,7 +1712,7 @@ Signature: ____________________
 | Other | UI-01 | UI/UX prototypes and navigation flow | Achieved | |
 | User Story | US-01, US-02 | Registration and login in prototype | Achieved (prototype) | bcrypt + JWT, SRS password rules, field errors, lockout; Figures 16–17; API tests pass. Password reset (US-03) remains Sprint 1. |
 | User Story | US-04, US-05, US-06, US-07 | Saved properties, browse, filter, details in prototype over seeded data | Achieved (prototype) | 12 seeded demo listings; Figures 11 and 13; filter/details/saved API tests pass. Live ingestion (US-24) remains Sprints 1–2. |
-| User Story | US-09, US-14, US-16 | LDA, neighbourhood and taxation agents in prototype | Achieved (prototype, sample data) | Figures 14, 14b and 15; 23 agent unit tests pass. Official LDA lists and verified Finance Act rates remain Sprint 1; live Overpass remains Sprint 2. |
+| User Story | US-09, US-14, US-16 | LDA, neighbourhood and taxation agents in prototype | Achieved (prototype, sample data) | Figures 14, 14b and 15; 23 agent unit tests pass. Import of the official LDA lists (reference [1]) and loading the verified Finance Act 2026 rates (reference [8]) into configuration remain Sprint 1; live Overpass remains Sprint 2. |
 | User Story | US-17, US-18 | Partial verification report (3 of 8 agents) with explanations | Partially Achieved | Remaining five agents are scheduled in Sprints 2–3; partial behaviour is by design (NFR-R1). |
 | User Story | US-10, US-11, US-12, US-13, US-15 | Developer, duplicate, flood, Shariah and price agents | Not Achieved (planned) | Designed in this SDS; implementation scheduled in Sprints 2–3. |
 | Other | DOC-02 | Phase 2 SDS document | Achieved | |
@@ -1747,16 +1757,16 @@ The Phase 1 retrospective recorded action items concerning map marker clustering
 | # | Action | Owner | Due Date | Linked To | Status |
 |---|---|---|---|---|---|
 | 1 | Confirm remaining submission items: submission format, GitHub prototype push, SDP meeting entries/signatures, supervisor-presence record | Whole team | Before Phase 2 submission (5–7 Jan 2027) | Front matter, Section 9.1, Appendices | Open |
-| 2 | Push prototype commits to github.com/proplistix/proplistix (pending project-account login); add all three members as collaborators; ensure visible commits/PRs from each | Muhammad Abdullah Shahzad | Before Sprint 1 | Section 9.1 | Open |
+| 2 | Push prototype commits to github.com/proplistix/PROPLISTIX-FYP (repository created 31 Dec 2026; collaborator invitations sent, pending acceptance); ensure visible commits/PRs from each member | Muhammad Abdullah Shahzad | Before Sprint 1 | Section 9.1 | Open |
 | 3 | Launch buyer survey and schedule interviews; record participant counts honestly | Rana Muhammad Zain Zahid | Sprint 2 | RES-01 | Open |
 | 4 | Obtain supervisor sign-off on the revised plan and calendar (Section 13); watch for Eid/holiday shifts to projected 8th-semester dates | Muhammad Abdullah Shahzad | Sprint 1 | Section 13 | Open |
-| 5 | Secure data sources: LDA list files with dates, tax-rate source/Finance Act year, listing-source terms review | Rana Muhammad Zain Zahid | Sprint 1 | US-09, US-16, US-24 | Open |
+| 5 | Secure data sources: import official LDA lists (reference [1] URLs, accessed 31 Dec 2026) with list dates; load verified Finance Act 2026 rates (reference [8]) into `tax_rates`, resolving the Punjab stamp-duty dispute against the e-Stamp challan; listing-source terms review | Rana Muhammad Zain Zahid | Sprint 1 | US-09, US-16, US-24 | Open |
 
 ### Metrics Snapshot
 
 | Planned Points | Completed Points | Carried Over | Blockers Logged | Notes |
 |---|---|---|---|---|
-| Sprint 0 design artefacts (no story points claimed) | Prototype slice demonstrated: US-01, US-02, US-04, US-05, US-06, US-07, US-09, US-14, US-16 and partial US-17/US-18 over seeded/sample data; 50 tests passing | Remaining stories scheduled in Sprints 1–6 (134 points total scope) | 2 (prototype GitHub push pending project-account login; official LDA/tax data sources pending) | Phase 2 is a design/prototype phase; story-point burn-down starts in Sprint 1. No Phase 1 story points are claimed as completed implementation. |
+| Sprint 0 design artefacts (no story points claimed) | Prototype slice demonstrated: US-01, US-02, US-04, US-05, US-06, US-07, US-09, US-14, US-16 and partial US-17/US-18 over seeded/sample data; 50 tests passing | Remaining stories scheduled in Sprints 1–6 (134 points total scope) | 2 (prototype push to the new GitHub repository in progress; official LDA import and verified tax-rate loading scheduled in Sprint 1) | Phase 2 is a design/prototype phase; story-point burn-down starts in Sprint 1. No Phase 1 story points are claimed as completed implementation. |
 
 ---
 
