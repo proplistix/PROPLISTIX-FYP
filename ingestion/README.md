@@ -78,3 +78,52 @@ approved list (infinite scroll) and paginates illegal/regular lists:
 
 No captcha solving or fingerprint spoofing: if a captcha appears, stop and
 use the official-export route (LDA One Window request, Sprint 1).
+
+---
+
+# Portal #1 — Graana.com Lahore listings (test scraper)
+
+One portal at a time (team decision): Graana first, fully working and
+tested before the next portal is designed.
+
+## Source / URL pattern (discovered 31 Dec 2026)
+- Search: `https://www.graana.com/sale/residential-properties-sale-Lahore-2/`
+  (city id 2 = Lahore; area pages append `-<area_id>`, e.g. `-2-927` =
+  Lahore Cantt; ~30 listings/page; pagination `?page=N`)
+- Detail: `https://www.graana.com/property/<slug>-<listing_id>/`
+
+## Compliance
+- `robots.txt` allows property/search pages; disallows `/api/`, `/account`,
+  `/dashboard`, sort/utm parameters — never touched.
+- Plain HTTP gets 403, so Playwright Chromium loads public pages like a
+  normal visitor. No captcha solving/spoofing.
+- ≥2 s between page loads; default cap 50 listings (`--limit`).
+- **No seller/agent personal data stored** (no names/phones/WhatsApp);
+  phone/email patterns are scrubbed from descriptions too.
+
+## Parser
+JSON-LD structured data first (price PKR numeric, bedrooms, bathrooms,
+size, locality), visible-text/DOM fallbacks second (PKR Crore/Lakh,
+Marla/Kanal/sq ft, beds/baths, type, area from title). Output normalized
+to the PROPLISTIX listing schema with provenance (`source`, `source_url`,
+`source_listing_id`, `fetched_at`) in `data/graana_listings.json`.
+Empty runs never overwrite an existing data file.
+
+## Run (Zain / team machine)
+```
+git checkout feature/ingestion-spike
+pip install -r ingestion/requirements.txt
+playwright install chromium
+python ingestion/graana_scraper.py            # headed, cap 50
+python -c "import json; d=json.load(open('ingestion/data/graana_listings.json')); print(d['metadata'])"
+git add ingestion/data/graana_listings.json
+git commit -m "data: Graana Lahore sample listings via browser mode"
+git push
+```
+Windows PowerShell: same commands (`python` instead of `python3`).
+
+## VM run note
+In the Muse sandbox VM the live run fails with
+`ERR_TUNNEL_CONNECTION_FAILED` (sandbox egress proxy is incompatible with
+Chromium — same as LDA; not a Graana block). Parser logic is unit-tested
+with fixtures; the live run happens on a team machine.
