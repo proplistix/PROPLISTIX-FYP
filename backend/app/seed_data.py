@@ -109,8 +109,8 @@ LISTINGS = [
         "title": "8 Marla House in Bahria Orchard Phase 2",
         "price_pkr": 24000000, "size_marla": 8, "property_type": "House",
         "bedrooms": 5, "bathrooms": 5, "area": "Bahria Orchard",
-        "scheme_name": "Bahria Orchard", "developer": "Bahria Town (Pvt) Ltd",
-        "description": "Demo listing: corner house, wide road, near Orchard Mall. Scheme approval under process in sample data.",
+        "scheme_name": "Bahria Orchard Phase 2", "developer": "Bahria Town (Pvt) Ltd",
+        "description": "Demo listing: corner house, wide road, near Orchard Mall.",
         "latitude": 31.3300, "longitude": 74.2050, "posted_on": "2026-12-19",
         "source": "Demo seed data", "cover_hue": 20,
         "amenity_distances_m": {"school": 700, "hospital": 1900, "mosque": 450, "market": 650, "transport": 1700},
@@ -197,7 +197,10 @@ def load_lda_schemes():
     names = {s["scheme_name"].lower() for s in schemes}
     schemes += [a for a in _ALIASES if a["scheme_name"].lower() not in names]
     fetched = payload.get("metadata", {}).get("fetched_at", "")[:10]
+    counts = {}
+    for r in records:
+        counts[r["status"]] = counts.get(r["status"], 0) + 1
+    breakdown = ", ".join(f"{counts[k]} {k.lower()}" for k in sorted(counts))
     label = (f"Official LDA scheme lists (lda.gop.pk, fetched {fetched}, "
-             f"{len(records)} schemes extracted: 150 approved partial, "
-             f"36 of 384 illegal, 19 regular complete; DHA demo alias merged)")
+             f"{len(records)} schemes: {breakdown}; DHA demo alias merged)")
     return schemes, label

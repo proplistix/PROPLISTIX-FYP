@@ -19,6 +19,20 @@ AGENT_NAME = "Property Verification"
 MATCH_THRESHOLD = 0.85   # similarity >= 0.85 -> confident match
 REVIEW_THRESHOLD = 0.65  # 0.65 <= similarity < 0.85 -> needs manual review
 
+# Curated aliases: portal/demo scheme names -> exact LDA list record name.
+# ONLY where a real LDA record clearly corresponds (verified against the
+# 803-record official import, 31 Dec 2026). No alias = no invented legality:
+# Johar Town / Model Town (authority/society schemes absent from the LDA
+# private-scheme lists), Lake City (only Bella Verde/Bella Vista sub-scheme
+# records exist) and Green Valley Heights (vs "GREEN VALLEY" illegal record,
+# not clearly the same) deliberately have NO alias and stay manual-review.
+SCHEME_ALIASES = {
+    "valencia town": "Valencia Town Ph-I-Iv",        # Approved
+    "wapda town": "Wapda Echs Ph-I",                  # Approved (WAPDA Employees Cooperative HS)
+    "bahria orchard phase 2": "Bahria Orchard Phase-II, Housing Scheme",  # Illegal
+    "bahria orchard phase ii": "Bahria Orchard Phase-II, Housing Scheme",  # Illegal
+}
+
 _STATUS_SCORES = {
     "Approved": 95,
     "Regular": 95,
@@ -53,6 +67,12 @@ def match_scheme_name(scheme_name, schemes):
     """
     if scheme_name is None or not str(scheme_name).strip():
         raise ValueError("scheme_name is required")
+
+    alias_target = SCHEME_ALIASES.get(_normalize(str(scheme_name)))
+    if alias_target:
+        for scheme in schemes:
+            if scheme["scheme_name"] == alias_target:
+                return scheme["status"], scheme, 1.0
 
     best, best_score = None, 0.0
     for scheme in schemes:

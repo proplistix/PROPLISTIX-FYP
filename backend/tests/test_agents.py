@@ -4,6 +4,7 @@ import pytest
 
 from app import seed_data
 from app.agents import neighbourhood, orchestrator, property_verification, taxation
+from app.agents.property_verification import match_scheme_name
 from app.agents.base import agent_result, unavailable
 
 SCHEMES = seed_data.LDA_SCHEMES
@@ -182,3 +183,30 @@ def test_aggregate_ignores_malformed_results():
                _done("Property Verification", 90)]
     score, contributors = orchestrator.aggregate_trust_score(results)
     assert score == 90 and contributors == ["Property Verification"]
+
+
+# --- Curated LDA aliases (official 803-record import, 31 Dec 2026) ---
+_OFFICIAL_FIXTURE = [
+    {"scheme_name": "Valencia Town Ph-I-Iv", "status": "Approved", "developer": "Unknown"},
+    {"scheme_name": "Wapda Echs Ph-I", "status": "Approved", "developer": "Unknown"},
+    {"scheme_name": "Bahria Orchard Phase-II, Housing Scheme", "status": "Illegal", "developer": "Unknown"},
+]
+
+
+def test_alias_valencia_and_wapda_match_approved_records():
+    badge, match, sim = match_scheme_name("Valencia Town Housing Scheme", _OFFICIAL_FIXTURE)
+    assert badge == "Approved" and match["scheme_name"] == "Valencia Town Ph-I-Iv" and sim == 1.0
+    badge, match, _ = match_scheme_name("Wapda Town", _OFFICIAL_FIXTURE)
+    assert badge == "Approved" and match["scheme_name"] == "Wapda Echs Ph-I"
+
+
+def test_alias_bahria_orchard_phase2_matches_illegal_record():
+    badge, match, _ = match_scheme_name("Bahria Orchard Phase 2", _OFFICIAL_FIXTURE)
+    assert badge == "Illegal"
+    assert match["scheme_name"] == "Bahria Orchard Phase-II, Housing Scheme"
+
+
+def test_no_alias_invented_for_johar_or_model_town():
+    for name in ("Johar Town", "Model Town", "Lake City", "Green Valley Heights"):
+        badge, _, _ = match_scheme_name(name, _OFFICIAL_FIXTURE)
+        assert badge in ("Not Found", "Needs manual review")
