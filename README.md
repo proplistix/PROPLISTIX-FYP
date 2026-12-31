@@ -1,5 +1,8 @@
 # PROPLISTIX — Phase 2 Prototype (Vertical Slice)
 
+
+**Live demo:** https://proplistix.vercel.app (free Vercel hosting, seeded demo data)
+
 **University of Central Punjab · BSDS Final Year Project · Group F26DS013**
 
 A working vertical slice of PROPLISTIX, the Lahore property marketplace with
