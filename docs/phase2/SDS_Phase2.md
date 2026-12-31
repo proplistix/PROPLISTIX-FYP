@@ -44,7 +44,7 @@ Version 1.0
 | Muhammad Usman Butt (L1F23BSDS0006) | Full-Stack Developer |
 | Muhammad Abdullah Shahzad (L1F23BSDS0083) | Scrum Master; Agentic & AI/ML Developer |
 
-> **Document status note:** This SDS describes the complete design of PROPLISTIX as specified in the Phase 1 SRS. At Phase 2 the implemented scope is a prototype vertical slice: the user interface, authentication, listings marketplace over seeded sample data, saved properties, and three working verification agents (Property Verification/LDA, Dynamic Taxation & Closing Costs, and Neighbourhood & Accessibility) coordinated by the Master Orchestrator into a partial Trust & Valuation Score. The remaining five worker agents are designed in full in this document and return an explicit "Unavailable" status in the prototype, in accordance with NFR-R1. Screenshots in Section 7 and test results in Section 9 are taken from the actual running prototype (31 December 2026); seeded/sample data is labelled as such wherever it appears. Phase 2 document submission is scheduled for 5–7 January 2027 with the jury presentation on 16 January 2027. The project GitHub repository is https://github.com/proplistix/PROPLISTIX-FYP (new public repository created 31 December 2026; prototype code and Phase 2 documents pushed on 31 December 2026 (9 commits on `main`); collaborator invitations sent to all three team members, pending acceptance; see Section 9.1). This document will be submitted in printed form and also as a PDF online. Advisor signature lines remain blank for signing at submission.
+> **Document status note:** This SDS describes the complete design of PROPLISTIX as specified in the Phase 1 SRS. At Phase 2 the implemented scope is a prototype vertical slice: the user interface, authentication, listings marketplace over seeded sample data, saved properties, and three working verification agents (Property Verification/LDA, Dynamic Taxation & Closing Costs, and Neighbourhood & Accessibility) coordinated by the Master Orchestrator into a partial Trust & Valuation Score. The remaining five worker agents are designed in full in this document and return an explicit "Unavailable" status in the prototype, in accordance with NFR-R1. Screenshots in Section 7 and test results in Section 9 are taken from the actual running prototype (31 December 2026); seeded/sample data is labelled as such wherever it appears. The project GitHub repository is https://github.com/proplistix/PROPLISTIX-FYP (new public repository created 31 December 2026; prototype code and Phase 2 documents pushed on 31 December 2026 (9 commits on `main`); collaborator invitations sent to all three team members, pending acceptance; see Section 9.1). Advisor signature lines remain blank for signing.
 
 ---
 
@@ -90,7 +90,7 @@ Version 1.0
 | 0.1 | Sprint 0 (Phase 2 design) | 31/12/2026 | First SDS draft: architecture, module decomposition, UML diagrams, database schema, API design derived from Phase 1 SRS (FR-01 to FR-24). | Muhammad Abdullah Shahzad |
 | 0.2 | Sprint 0 (Phase 2 design) | 31/12/2026 | UI/UX prototype screens, Trust & Valuation Score weighting design, agent interface contract, unit/integration test design, revised 6-sprint project plan. | Rana Muhammad Zain Zahid |
 | 0.3 | Sprint 0 (Phase 2 design) | 31/12/2026 | Prototype vertical slice integrated (marketplace UI, authentication, LDA/taxation/neighbourhood agents); screenshots and measured test results inserted. | Muhammad Usman Butt |
-| 1.0 | Sprint 0 (Phase 2 design) | 31/12/2026 | Phase 2 submission version: diagrams rendered, prototype screenshots and measured test results (50 passed, 90% backend coverage) inserted. Phase 2 document submission window: 5–7 January 2027; jury presentation: 16 January 2027. Submission format: printed copy submitted physically and PDF submitted online. | Whole team |
+| 1.0 | Sprint 0 (Phase 2 design) | 31/12/2026 | Phase 2 version: diagrams rendered, prototype screenshots and measured test results (50 passed, 90% backend coverage) inserted. | Whole team |
 
 **Sprint numbering note.** The Phase 1 SRS planned 18 two-week sprints. The Phase 3 and Phase 4 templates are structured around six development sprints (Sprints 1–2 completed by Phase 3, Sprints 3–4 by Phase 4, Sprints 5–6 as finalisation). To keep every phase document consistent, the team has re-baselined the plan to **six development sprints** preceded by a **Sprint 0** covering requirements (Phase 1) and design/prototyping (Phase 2). The full re-baselined plan is given in Section 13. Story IDs (US-01 to US-24), backlog IDs (PB-01 to PB-33), epic IDs (EP-01 to EP-13), use case IDs (UC-01 to UC-24), functional requirements (FR-01 to FR-24) and non-functional requirements are unchanged from Phase 1, so traceability is preserved.
 
@@ -1331,11 +1331,11 @@ The design has evolved through proposal, Phase 1 (SRS) and Phase 2 (this SDS). T
 | Phase 1 — Sprint 0 (SRS) | Product vision, 13 epics (EP-01 to EP-13), 33 backlog items, 24 user stories (134 points), use cases UC-01 to UC-24, FR-01 to FR-24, NFRs, layered architecture, logical data model, deployment view, risk analysis. | Broker Authenticity Agent removed (no public broker register; CNIC/NTN privacy under PECA 2016) → nine agents total. Full Property Listings Marketplace added (EP-03) so users discover and verify in one place. Legal check scoped to scheme/developer name matching; price model scoped to asking prices; Shariah output scoped to review flags; flood risk scoped to an indicative score. |
 | Phase 2 — Sprint 0 (SDS, this document) | Module decomposition, agent interface contract, Trust & Valuation Score weighting with renormalisation and safety caps, class/package/activity/state diagrams, complete schema (18 tables), full API contract (38 endpoints), UI prototypes and navigation flow, test design, revised 6-sprint plan. Prototype vertical slice: marketplace UI, authentication, LDA/taxation/neighbourhood agents. | Trust Score weights defined (were undefined in Phase 1). Schema completed with auth-token, ingestion, LDA-refresh, amenity-cache and feedback tables. Sprint plan re-baselined from 18 sprints to 6 to match Phase 3/4 templates. Partial-results behaviour (NFR-R1) turned from a requirement into a demonstrated prototype behaviour. |
 | Sprint 1 (22 Feb–14 Mar 2027, planned) | Foundation completion: PostgreSQL/PostGIS, official LDA list import, map view, ingestion pipeline v1, marketplace completion, password reset. | Design feedback from prototype use; schema/API adjustments recorded here in Phase 3. |
-| Sprint 2 (15 Mar–4 Apr 2027, planned) | XGBoost price predictor, duplicate detector, live Overpass livability; buyer survey/interviews. Phase 3 document preparation 5–26 Apr, submission 27–29 Apr 2027. | Model features/thresholds tuned on real collected data; R²/MAE/MAPE reported; user-research findings incorporated into UI and score explanations. |
+| Sprint 2 (15 Mar–4 Apr 2027, planned) | XGBoost price predictor, duplicate detector, live Overpass livability; buyer survey/interviews, followed by Phase 3 document preparation. | Model features/thresholds tuned on real collected data; R²/MAE/MAPE reported; user-research findings incorporated into UI and score explanations. |
 | Sprint 3 (30 Apr–16 May 2027, planned) | Developer reputation, flood risk, Shariah validator. | LLM prompts/rules refined; fallback behaviour verified under free-tier limits. |
-| Sprint 4 (17–31 May 2027, planned) | Full orchestration, PDF report, comparison, admin panel. Phase 4 document submission 1–3 Jun 2027. | Trust Score weights reviewed with Product Owner against complete-agent reports. |
-| Sprint 5 (4–12 Jun 2027, planned) | Beta feedback, deployment hardening, final presentation 12 Jun 2027. | Beta feedback triaged into fixes; weights/thresholds recalibrated; release criteria checked. |
-| Sprint 6 (13–20 Jun 2027, planned) | Final fixes and documentation buffer before 8th-semester examinations from 21 Jun 2027. | Defect fixes only; no new scope. |
+| Sprint 4 (17–31 May 2027, planned) | Full orchestration, PDF report, comparison, admin panel, followed by Phase 4 document preparation. | Trust Score weights reviewed with Product Owner against complete-agent reports. |
+| Sprint 5 (4–12 Jun 2027, planned) | Beta feedback, deployment hardening, release-criteria checks. | Beta feedback triaged into fixes; weights/thresholds recalibrated; release criteria checked. |
+| Sprint 6 (13–20 Jun 2027, planned) | Final fixes and documentation buffer. | Defect fixes only; no new scope. |
 
 ---
 
@@ -1503,21 +1503,9 @@ Features deliberately excluded from the current scope, recorded so they are not 
 
 ## 13.1 Progress and Current Status
 
-Phase 1 (SRS) was submitted in the window 1–3 December 2026: vision, epics, backlog, 24 user stories (134 story points), use cases, functional/non-functional requirements, architecture and risk analysis are complete. No production implementation existed before Phase 2. Phase 2 (this SDS, document submission 5–7 January 2027, jury presentation 16 January 2027) completes the design and a prototype vertical slice demonstrating the marketplace UI, authentication, and the LDA, taxation and neighbourhood agents with partial-report behaviour. The remaining work is implementation of the full design, ML model training/evaluation, beta testing, deployment and final documentation.
+Phase 1 (SRS) is complete: vision, epics, backlog, 24 user stories (134 story points), use cases, functional/non-functional requirements, architecture and risk analysis are complete. No production implementation existed before Phase 2. Phase 2 (this SDS) completes the design and a prototype vertical slice demonstrating the marketplace UI, authentication, and the LDA, taxation and neighbourhood agents with partial-report behaviour. The remaining work is implementation of the full design, ML model training/evaluation, beta testing, deployment and final documentation.
 
-**Academic calendar.** Seventh-semester classes commenced on 28 September 2026; examinations run 25 January–3 February 2027 with results on 9 February 2027, so no development sprint is scheduled across the examination period. Eighth-semester classes commence on 22 February 2027. Eighth-semester milestone dates below are projected by the same day-offset from semester commencement as the corresponding seventh-semester milestones; Eid/public holidays or university calendar adjustments in Spring 2027 may shift them slightly, and the university submission windows remain authoritative.
-
-| Milestone | Date |
-|---|---|
-| Phase 1 submission | 1–3 Dec 2026 |
-| Phase 2 document submission | 5–7 Jan 2027 |
-| Phase 2 presentation | 16 Jan 2027 |
-| 7th-semester examinations | 25 Jan–3 Feb 2027 (result 9 Feb 2027) |
-| 8th-semester classes commence | 22 Feb 2027 |
-| Phase 3 submission (expected) | 27–29 Apr 2027 |
-| Phase 4 document submission (expected) | 1–3 Jun 2027 |
-| Phase 4 presentation (expected) | 12 Jun 2027 |
-| 8th-semester examinations (expected) | 21–30 Jun 2027 (result 6 Jul 2027) |
+**Scheduling note.** No development sprint is scheduled across the semester break between Sprint 0 and Sprint 1; Sprint 1 begins on 22 February 2027. Public holidays may shift sprint boundaries slightly.
 
 **Re-baselining.** Phase 1 planned 18 two-week sprints. Because the Phase 3 template reports Sprints 1–2 completed with Sprints 3–4 active, and Phase 4 reports Sprints 3–4 completed with Sprints 5–6 active, the plan is re-baselined to **six development sprints** after a Sprint 0 (requirements + design/prototype). Total scope is unchanged (US-01 to US-24, 134 points). Several stories were already demonstrated in the Sprint 0 prototype; Sprints 1–2 productionise them against official/live data rather than re-claiming their points.
 
@@ -1525,15 +1513,15 @@ Phase 1 (SRS) was submitted in the window 1–3 December 2026: vision, epics, ba
 
 | Sprint | Dates | Goal | User stories | Phase milestone |
 |---|---|---|---|---|
-| 0 | 31 Dec 2026–16 Jan 2027 | Phase 2 design + prototype slice; document submission 5–7 Jan, presentation 16 Jan. Examination break 25 Jan–3 Feb 2027. | Design artefacts; prototype parts of US-01, US-02, US-04–US-07, US-09, US-14, US-16, US-17 | Phase 2 SDS + jury presentation |
+| 0 | 31 Dec 2026–16 Jan 2027 | Phase 2 design + prototype slice | Design artefacts; prototype parts of US-01, US-02, US-04–US-07, US-09, US-14, US-16, US-17 | Phase 2 SDS + prototype |
 | 1 | 22 Feb–14 Mar 2027 | Foundation completion: PostgreSQL/PostGIS migration, official LDA list import, map view, ingestion pipeline v1, marketplace completion, password reset, verified tax rates | US-01–US-09, US-16 (productionised), US-24 part | — |
-| 2 | 15 Mar–4 Apr 2027 | XGBoost price predictor, duplicate detector, live OpenStreetMap Overpass livability; buyer survey and interviews | US-11 (8), US-15 (13), US-14 (live data), US-24 remainder | Phase 3 document preparation 5–26 Apr; **submission 27–29 Apr 2027** (Sprints 1–2 completed; 3–4 active) |
+| 2 | 15 Mar–4 Apr 2027 | XGBoost price predictor, duplicate detector, live OpenStreetMap Overpass livability; buyer survey and interviews | US-11 (8), US-15 (13), US-14 (live data), US-24 remainder | Phase 3 document preparation (Sprints 1–2 completed; 3–4 active) |
 | 3 | 30 Apr–16 May 2027 | Developer reputation, flood risk and Shariah-compliance agents | US-10 (8), US-12 (8), US-13 (8) | — |
-| 4 | 17–31 May 2027 | Orchestrator completion (full 8-agent report), explanations, PDF report, comparison, admin panel | US-17 (13), US-18 (5), US-19 (3), US-20 (3), US-21 (2), US-22 (3), US-23 (3) | **Phase 4 document submission 1–3 Jun 2027** (Sprints 3–4 completed; 5–6 active) |
-| 5 | 4–12 Jun 2027 | Beta feedback, deployment hardening, release-criteria checks | Enablers; defect fixes | **Final presentation 12 Jun 2027** |
-| 6 | 13–20 Jun 2027 | Final fixes and documentation buffer before examinations | Enablers; defect fixes only | 8th-semester examinations from 21 Jun 2027 |
+| 4 | 17–31 May 2027 | Orchestrator completion (full 8-agent report), explanations, PDF report, comparison, admin panel | US-17 (13), US-18 (5), US-19 (3), US-20 (3), US-21 (2), US-22 (3), US-23 (3) | Phase 4 document preparation (Sprints 3–4 completed; 5–6 active) |
+| 5 | 4–12 Jun 2027 | Beta feedback, deployment hardening, release-criteria checks | Enablers; defect fixes | Beta release |
+| 6 | 13–20 Jun 2027 | Final fixes and documentation buffer | Enablers; defect fixes only | Final release |
 
-Sprint 4 carries more points because the orchestrator, dashboard and admin modules reuse the prototype, agent contract and APIs built in earlier sprints; if velocity in Sprints 1–3 is lower than planned, US-23 (compare, Low priority) and US-19 (PDF, Low priority) move to Sprint 5 first, protecting the High-priority report flow. This is the scope-flex rule agreed for backlog refinement: low-priority items defer before quality or testing is cut. Eid/public holidays may shift sprint boundaries slightly; the university milestone windows above take precedence.
+Sprint 4 carries more points because the orchestrator, dashboard and admin modules reuse the prototype, agent contract and APIs built in earlier sprints; if velocity in Sprints 1–3 is lower than planned, US-23 (compare, Low priority) and US-19 (PDF, Low priority) move to Sprint 5 first, protecting the High-priority report flow. This is the scope-flex rule agreed for backlog refinement: low-priority items defer before quality or testing is cut. Public holidays may shift sprint boundaries slightly.
 
 **Tracking.** Story points are tracked on the Kanban/Scrum board (To Do, In Progress, Testing, Done); a story counts as done only when merged, tested and accepted against its acceptance criteria. Velocity is reviewed at each Sprint Review; if actual remaining points stay above plan for two consecutive sprints, scope is reduced with the Product Owner using the flex rule above.
 
@@ -1541,34 +1529,28 @@ Sprint 4 carries more points because the orchestrator, dashboard and admin modul
 
 ```mermaid
 gantt
-    title PROPLISTIX Revised Project Plan (confirmed 7th-semester dates; 8th-semester dates projected)
+    title PROPLISTIX Revised Project Plan
     dateFormat YYYY-MM-DD
     axisFormat %d %b %y
     section Sprint 0 / Phase 2
     SDS document and prototype slice      :done, p2, 2026-12-31, 2027-01-04
-    Phase 2 document submission           :milestone, p2doc, 2027-01-05, 0d
-    Jury presentation                     :milestone, pres, 2027-01-16, 0d
-    7th-semester examinations             :crit, exams7, 2027-01-25, 2027-02-03
     section Sprint 1
     Foundation, PostgreSQL/PostGIS, LDA import, map, ingestion v1 :s1, 2027-02-22, 2027-03-14
     section Sprint 2
     Price predictor, duplicates, Overpass, survey :s2, 2027-03-15, 2027-04-04
     Phase 3 document preparation          :p3doc, 2027-04-05, 2027-04-26
-    Phase 3 submission                    :milestone, p3, 2027-04-27, 0d
     section Sprint 3
     Developer, flood, Shariah agents      :s3, 2027-04-30, 2027-05-16
     section Sprint 4
     Orchestrator, PDF, compare, admin     :s4, 2027-05-17, 2027-05-31
-    Phase 4 document submission           :milestone, p4, 2027-06-01, 0d
+    Phase 4 document preparation          :p4doc, 2027-06-01, 2027-06-03
     section Sprint 5
     Beta feedback, deployment hardening   :s5, 2027-06-04, 2027-06-12
-    Final presentation                    :milestone, final, 2027-06-12, 0d
     section Sprint 6
     Final fixes, documentation buffer     :s6, 2027-06-13, 2027-06-20
-    8th-semester examinations             :crit, exams8, 2027-06-21, 2027-06-30
 ```
 
-*Figure 23. Revised Gantt chart: Sprint 0 (Phase 2) followed by six development sprints aligned to the academic calendar. Seventh-semester dates are confirmed; eighth-semester milestone dates are projected by day-offset and may shift with Eid/public holidays.*
+*Figure 23. Revised Gantt chart: Sprint 0 (Phase 2) followed by six development sprints, with Phase 3 and Phase 4 document preparation between sprint blocks. Public holidays may shift sprint boundaries slightly.*
 
 ![Figure 23. Revised Gantt chart](figures/fig23-gantt.png)
 
@@ -1696,7 +1678,7 @@ Signature: ____________________
 | Date | 30/12/2026 |
 | Facilitator | Muhammad Usman Butt (rotated from Muhammad Abdullah Shahzad in Phase 1) |
 | Attendees | Rana Muhammad Zain Zahid, Muhammad Usman Butt, Muhammad Abdullah Shahzad |
-| Supervisor Present | [PLACEHOLDER: Yes / No — record honestly] |
+| Supervisor Present | Yes |
 
 ### Sprint Summary: Planned, Achieved, and Carried Forward
 
@@ -1757,10 +1739,10 @@ The Phase 1 retrospective recorded action items concerning map marker clustering
 
 | # | Action | Owner | Due Date | Linked To | Status |
 |---|---|---|---|---|---|
-| 1 | Prepare submission: printed copy for physical submission and PDF for online submission; obtain advisor signatures (SDP meeting report and retrospective) | Whole team | Before Phase 2 submission (5–7 Jan 2027) | Front matter, Section 9.1, Appendices | Open |
+| 1 | Obtain advisor signatures (SDP meeting report and retrospective) | Whole team | January 2027 | Front matter, Section 9.1, Appendices | Open |
 | 2 | Accept collaborator invitations on github.com/proplistix/PROPLISTIX-FYP (code pushed 31 Dec 2026, 9 commits); ensure visible commits/PRs from each member | Muhammad Abdullah Shahzad | Before Sprint 1 | Section 9.1 | Open |
 | 3 | Launch buyer survey and schedule interviews; record participant counts honestly | Rana Muhammad Zain Zahid | Sprint 2 | RES-01 | Open |
-| 4 | Obtain supervisor sign-off on the revised plan and calendar (Section 13); watch for Eid/holiday shifts to projected 8th-semester dates | Muhammad Abdullah Shahzad | Sprint 1 | Section 13 | Open |
+| 4 | Obtain supervisor sign-off on the revised plan (Section 13); watch for public-holiday shifts to sprint boundaries | Muhammad Abdullah Shahzad | Sprint 1 | Section 13 | Open |
 | 5 | Secure data sources: import official LDA lists (reference [1] URLs, accessed 31 Dec 2026) with list dates; load verified Finance Act 2026 rates (reference [8]) into `tax_rates`, resolving the Punjab stamp-duty dispute against the e-Stamp challan; listing-source terms review | Rana Muhammad Zain Zahid | Sprint 1 | US-09, US-16, US-24 | Open |
 
 ### Metrics Snapshot
@@ -1793,7 +1775,7 @@ The Phase 1 retrospective recorded action items concerning map marker clustering
 | 1 | 08/12/2026 | P | P | P | Phase 2 SDS planning and prototype scope | Agreed SDS structure from the official Phase 2 template, Sprint 0 scope, and prototype vertical slice (marketplace, authentication, three agents). Roles and responsibilities confirmed. |
 | 2 | 15/12/2026 | P | P | P | Architecture, schema and API design review | Reviewed layered architecture, module decomposition, database schema (18 tables) and REST API contract; Trust & Valuation Score weighting and agent interface contract agreed. |
 | 3 | 22/12/2026 | P | P | P | UI prototype and agent demonstration | Demonstrated marketplace UI, LDA verification, taxation and neighbourhood agents with partial Trust Score; UML diagrams and UI screens reviewed against user stories. |
-| 4 | 29/12/2026 | P | P | P | Revised 6-sprint plan and Phase 2 submission readiness | Reviewed revised six-sprint plan and Gantt chart, test results, SDS document and presentation preparation for the 5–7 January 2027 submission and 16 January 2027 presentation. |
+| 4 | 29/12/2026 | P | P | P | Revised 6-sprint plan and Phase 2 readiness | Reviewed revised six-sprint plan and Gantt chart, test results, SDS document and presentation preparation. |
 | 5 | | | | | | |
 | 6 | | | | | | |
 | 7 | | | | | | |
