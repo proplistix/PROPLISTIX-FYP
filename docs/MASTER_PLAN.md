@@ -117,9 +117,9 @@ retrospectives for Sprints 3 & 4, SDP meeting report.
 - GitHub: project account https://github.com/proplistix, NEW public repo
   https://github.com/proplistix/PROPLISTIX-FYP (created 31 Dec 2026 at
   Zain's request; collaborator invites sent to all three, pending
-  acceptance; code push in progress via gh device-flow HTTPS auth —
-  VM network blocks SSH; generate a fresh device code only when Zain
-  says he is ready. Old proplistix/proplistix repo untouched).
+  acceptance; code and Phase 2 documents PUSHED 31 Dec 2026, 9 commits
+  on main, HEAD 81e2493, via gh device-flow HTTPS auth — VM network
+  blocks SSH. Old proplistix/proplistix repo untouched).
   Zain https://github.com/ranazain26,
   Usman https://github.com/Usman-0006,
   Abdullah https://github.com/M-Abdullah-Shahzad.
