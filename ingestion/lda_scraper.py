@@ -218,9 +218,118 @@ def from_html_files(directory):
     print(json.dumps(payload["metadata"], indent=2))
 
 
+
+# ---------------------------------------------------------------------------
+# Browser mode (Playwright): lda.gop.pk is behind Cloudflare's JS check, so
+# plain HTTP clients receive a challenge page. Driving a real Chromium
+# browser loads the public lists exactly like a normal visitor — no captcha
+# solving, no fingerprint spoofing. If a captcha ever appears, the run stops
+# and reports it instead of trying to solve it.
+#
+# Setup (once):  pip install -r ingestion/requirements.txt
+#                playwright install chromium
+# Run:           python3 ingestion/lda_scraper.py --mode browser
+#                python3 ingestion/lda_scraper.py --mode browser --headless
+
+def _browser_rows(page):
+    """Extract table rows (list of cell-text lists) from the loaded page."""
+    return page.evaluate(
+        """() => Array.from(document.querySelectorAll('table')).map(t =>
+             Array.from(t.querySelectorAll('tr')).map(tr =>
+               Array.from(tr.querySelectorAll('th,td')).map(td =>
+                 td.innerText.replace(/\\s+/g, ' ').trim())))"""
+    )
+
+
+def _records_from_tables(tables, status, source_url, fetched_at):
+    html_tables = []
+    for table in tables:
+        rows = "".join(
+            "<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>"
+            for row in table
+        )
+        html_tables.append(f"<table>{rows}</table>")
+    return parse_records("\n".join(html_tables), status, source_url, fetched_at)
+
+
+def scrape_browser(headless=False, max_scrolls=40, delay_s=2.0):
+    from playwright.sync_api import sync_playwright
+
+    fetched_at = datetime.now(timezone.utc).isoformat()
+    records, per_list = [], {}
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(headless=headless)
+        page = browser.new_page()
+        for status, url in LISTS.items():
+            try:
+                page.goto(url, wait_until="domcontentloaded", timeout=60000)
+                # Wait for the Cloudflare interstitial to clear and the
+                # table to render (public page, normal browser behaviour).
+                page.wait_for_selector("table tbody tr", timeout=60000)
+                page.wait_for_timeout(int(delay_s * 1000))
+                if status == "Approved":
+                    # Infinite scroll: keep scrolling until row count settles.
+                    last = 0
+                    for _ in range(max_scrolls):
+                        count = page.evaluate(
+                            "document.querySelectorAll('table tbody tr').length")
+                        if count == last:
+                            break
+                        last = count
+                        page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                        page.wait_for_timeout(1500)
+                    tables = _browser_rows(page)
+                    found = _records_from_tables(tables, status, url, fetched_at)
+                else:
+                    found, page_no = [], 1
+                    while True:
+                        tables = _browser_rows(page)
+                        batch = _records_from_tables(tables, status, url, fetched_at)
+                        if not batch:
+                            break
+                        found.extend(batch)
+                        page_no += 1
+                        page.goto(f"{url}?page={page_no}",
+                                  wait_until="domcontentloaded", timeout=60000)
+                        try:
+                            page.wait_for_selector("table tbody tr", timeout=15000)
+                        except Exception:
+                            break
+                        page.wait_for_timeout(int(delay_s * 1000))
+                per_list[status] = {"url": url, "status": "ok (browser mode)",
+                                    "count": len(found)}
+                records.extend(found)
+            except Exception as exc:
+                per_list[status] = {"url": url, "status": f"error: {exc}",
+                                    "count": 0}
+        browser.close()
+    # De-duplicate by (name, status), keeping first occurrence.
+    seen, unique = set(), []
+    for rec in records:
+        key = (rec["scheme_name"].lower(), rec["status"])
+        if key not in seen:
+            seen.add(key)
+            unique.append(rec)
+    payload = {"metadata": {
+        "source": "Lahore Development Authority official scheme lists",
+        "extraction_method": "Playwright real-browser automation (public pages)",
+        "fetched_at": fetched_at, "lists": per_list,
+        "total_records": len(unique)}, "records": unique}
+    if not unique:
+        print("No records extracted; existing data file left untouched.")
+        print(json.dumps(payload["metadata"], indent=2))
+        return payload
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, indent=2, ensure_ascii=False)
+    print(json.dumps(payload["metadata"], indent=2))
+    print(f"Wrote {OUT} ({len(unique)} records)")
+    return payload
 if __name__ == "__main__":
     import sys
     if len(sys.argv) == 3 and sys.argv[1] == "--from-html":
         from_html_files(sys.argv[2])
+    elif "--mode" in sys.argv and "browser" in sys.argv:
+        scrape_browser(headless="--headless" in sys.argv)
     else:
         main()

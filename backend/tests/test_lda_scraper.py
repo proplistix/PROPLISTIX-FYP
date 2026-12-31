@@ -43,3 +43,16 @@ def test_challenge_page_detected():
 def test_no_table_no_records():
     assert lda.parse_records("<html><body>hi</body></html>", "Illegal",
                              "u", "t") == []
+
+
+def test_records_from_browser_tables():
+    import sys, os
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "ingestion"))
+    import lda_scraper
+    tables = [[["SR#", "SCHEME", "LOCATION"],
+               ["1", "Sajid Garden HS", "Mouza Tulspura, Canal Road, Lahore"],
+               ["2", "GHANI BAGH", "—"]]]
+    recs = lda_scraper._records_from_tables(
+        tables, "Illegal", "https://lda.gop.pk/illegal-schemes", "2026-12-31")
+    assert [r["scheme_name"] for r in recs] == ["Sajid Garden HS", "GHANI BAGH"]
+    assert all(r["status"] == "Illegal" for r in recs)

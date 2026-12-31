@@ -63,3 +63,18 @@ python3 ingestion/lda_scraper.py --from-html <folder>
 - Ask LDA One Window for a data export / API access (cleanest path).
 - Scheduled refresh with change detection; store in PostgreSQL.
 - Portal scrapers come after LDA, one portal at a time (team decision).
+
+## Browser mode (working automated scraper)
+
+lda.gop.pk is behind Cloudflare's JS check, so plain HTTP gets a challenge
+page. The scraper therefore also ships a real-browser mode (Playwright
+Chromium) that loads the public lists like a normal visitor, scrolls the
+approved list (infinite scroll) and paginates illegal/regular lists:
+
+    pip install -r ingestion/requirements.txt
+    playwright install chromium
+    python3 ingestion/lda_scraper.py --mode browser          # headed
+    python3 ingestion/lda_scraper.py --mode browser --headless
+
+No captcha solving or fingerprint spoofing: if a captcha appears, stop and
+use the official-export route (LDA One Window request, Sprint 1).
