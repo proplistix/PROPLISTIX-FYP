@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "source": "Lahore Development Authority official scheme lists",
+    "fetched_at": "2026-12-31T16:43:21.996225+00:00",
+    "robots_txt": "empty (no restrictions published)",
+    "user_agent": "PROPLISTIX-FYP research (UCP final-year project; contact via github.com/proplistix)",
+    "lists": {
+      "Approved": {
+        "url": "https://lda.gop.pk/approved-schemes",
+        "http": 200,
+        "count": 0,
+        "status": "blocked: JS bot-check challenge page served to non-browser client; not bypassed"
+      },
+      "Illegal": {
+        "url": "https://lda.gop.pk/illegal-schemes",
+        "http": 200,
+        "count": 0,
+        "status": "blocked: JS bot-check challenge page served to non-browser client; not bypassed"
+      },
+      "Regular": {
+        "url": "https://lda.gop.pk/regular-schemes",
+        "http": 200,
+        "count": 0,
+        "status": "blocked: JS bot-check challenge page served to non-browser client; not bypassed"
+      }
+    },
+    "total_records": 0
+  },
+  "records": []
+}

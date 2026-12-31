@@ -105,7 +105,7 @@ def init_db():
                     ),
                 )
         if conn.execute("SELECT COUNT(*) FROM lda_schemes").fetchone()[0] == 0:
-            for s in seed_data.LDA_SCHEMES:
+            for s in seed_data.load_lda_schemes()[0]:
                 conn.execute(
                     "INSERT INTO lda_schemes (scheme_name, status, developer) VALUES (?,?,?)",
                     (s["scheme_name"], s["status"], s["developer"]),

@@ -166,3 +166,38 @@ LISTINGS = [
         "amenity_distances_m": {"school": 550, "hospital": 1000, "mosque": 350, "market": 300, "transport": 250},
     },
 ]
+
+
+# --- Official LDA import (ingestion spike) ---------------------------------
+# ingestion/lda_scraper.py writes ingestion/data/lda_schemes.json. When that
+# file contains records, they replace the sample list above. Demo-critical
+# aliases (DHA/Bahria/Sajid Garden) are merged in if the official lists use
+# different registered names, and are labelled as aliases in the source note.
+import json as _json
+import os as _os
+
+_OFFICIAL_PATH = _os.path.join(
+    _os.path.dirname(__file__), "..", "..", "ingestion", "data", "lda_schemes.json")
+_ALIASES = [s for s in LDA_SCHEMES if s["scheme_name"] in
+            ("DHA Lahore", "Bahria Town Lahore", "Sajid Garden Housing Scheme")]
+
+
+def load_lda_schemes():
+    """Return (schemes, data_source_label): official import if present."""
+    try:
+        with open(_OFFICIAL_PATH, encoding="utf-8") as fh:
+            payload = _json.load(fh)
+        records = payload.get("records", [])
+    except (OSError, ValueError):
+        records = []
+    if not records:
+        return LDA_SCHEMES, LDA_DATA_SOURCE
+    schemes = [{"scheme_name": r["scheme_name"], "status": r["status"],
+                "developer": r.get("developer") or "Unknown"} for r in records]
+    names = {s["scheme_name"].lower() for s in schemes}
+    schemes += [a for a in _ALIASES if a["scheme_name"].lower() not in names]
+    fetched = payload.get("metadata", {}).get("fetched_at", "")[:10]
+    label = (f"Official LDA approved/illegal/regular scheme lists "
+             f"(lda.gop.pk, fetched {fetched}, {len(records)} schemes; "
+             f"demo aliases merged where registered names differ)")
+    return schemes, label
