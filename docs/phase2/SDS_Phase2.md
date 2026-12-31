@@ -44,7 +44,7 @@ Version 1.0
 | Muhammad Usman Butt (L1F23BSDS0006) | Full-Stack Developer |
 | Muhammad Abdullah Shahzad (L1F23BSDS0083) | Scrum Master; Agentic & AI/ML Developer |
 
-> **Document status note:** This SDS describes the complete design of PROPLISTIX as specified in the Phase 1 SRS. At Phase 2 the implemented scope is a prototype vertical slice: the user interface, authentication, listings marketplace over seeded sample data, saved properties, and three working verification agents (Property Verification/LDA, Dynamic Taxation & Closing Costs, and Neighbourhood & Accessibility) coordinated by the Master Orchestrator into a partial Trust & Valuation Score. The remaining five worker agents are designed in full in this document and return an explicit "Unavailable" status in the prototype, in accordance with NFR-R1. Screenshots in Section 7 and test results in Section 9 are taken from the actual running prototype (31 December 2026); seeded/sample data is labelled as such wherever it appears. Phase 2 document submission is scheduled for 5–7 January 2027 with the jury presentation on 16 January 2027. The project GitHub repository is https://github.com/proplistix/PROPLISTIX-FYP (new public repository created 31 December 2026; prototype code and Phase 2 documents pushed on 31 December 2026 (9 commits on `main`); collaborator invitations sent to all three team members, pending acceptance; see Section 9.1). A small number of items that only the team/FYP office can supply remain marked [PLACEHOLDER] (submission format and signature lines).
+> **Document status note:** This SDS describes the complete design of PROPLISTIX as specified in the Phase 1 SRS. At Phase 2 the implemented scope is a prototype vertical slice: the user interface, authentication, listings marketplace over seeded sample data, saved properties, and three working verification agents (Property Verification/LDA, Dynamic Taxation & Closing Costs, and Neighbourhood & Accessibility) coordinated by the Master Orchestrator into a partial Trust & Valuation Score. The remaining five worker agents are designed in full in this document and return an explicit "Unavailable" status in the prototype, in accordance with NFR-R1. Screenshots in Section 7 and test results in Section 9 are taken from the actual running prototype (31 December 2026); seeded/sample data is labelled as such wherever it appears. Phase 2 document submission is scheduled for 5–7 January 2027 with the jury presentation on 16 January 2027. The project GitHub repository is https://github.com/proplistix/PROPLISTIX-FYP (new public repository created 31 December 2026; prototype code and Phase 2 documents pushed on 31 December 2026 (9 commits on `main`); collaborator invitations sent to all three team members, pending acceptance; see Section 9.1). This document will be submitted in printed form and also as a PDF online. Advisor signature lines remain blank for signing at submission.
 
 ---
 
@@ -90,7 +90,7 @@ Version 1.0
 | 0.1 | Sprint 0 (Phase 2 design) | 31/12/2026 | First SDS draft: architecture, module decomposition, UML diagrams, database schema, API design derived from Phase 1 SRS (FR-01 to FR-24). | Muhammad Abdullah Shahzad |
 | 0.2 | Sprint 0 (Phase 2 design) | 31/12/2026 | UI/UX prototype screens, Trust & Valuation Score weighting design, agent interface contract, unit/integration test design, revised 6-sprint project plan. | Rana Muhammad Zain Zahid |
 | 0.3 | Sprint 0 (Phase 2 design) | 31/12/2026 | Prototype vertical slice integrated (marketplace UI, authentication, LDA/taxation/neighbourhood agents); screenshots and measured test results inserted. | Muhammad Usman Butt |
-| 1.0 | Sprint 0 (Phase 2 design) | 31/12/2026 | Phase 2 submission version: diagrams rendered, prototype screenshots and measured test results (50 passed, 90% backend coverage) inserted. Phase 2 document submission window: 5–7 January 2027; jury presentation: 16 January 2027. [PLACEHOLDER: confirm submission format with the FYP office] | Whole team |
+| 1.0 | Sprint 0 (Phase 2 design) | 31/12/2026 | Phase 2 submission version: diagrams rendered, prototype screenshots and measured test results (50 passed, 90% backend coverage) inserted. Phase 2 document submission window: 5–7 January 2027; jury presentation: 16 January 2027. Submission format: printed copy submitted physically and PDF submitted online. | Whole team |
 
 **Sprint numbering note.** The Phase 1 SRS planned 18 two-week sprints. The Phase 3 and Phase 4 templates are structured around six development sprints (Sprints 1–2 completed by Phase 3, Sprints 3–4 by Phase 4, Sprints 5–6 as finalisation). To keep every phase document consistent, the team has re-baselined the plan to **six development sprints** preceded by a **Sprint 0** covering requirements (Phase 1) and design/prototyping (Phase 2). The full re-baselined plan is given in Section 13. Story IDs (US-01 to US-24), backlog IDs (PB-01 to PB-33), epic IDs (EP-01 to EP-13), use case IDs (UC-01 to UC-24), functional requirements (FR-01 to FR-24) and non-functional requirements are unchanged from Phase 1, so traceability is preserved.
 
@@ -112,7 +112,7 @@ Version 1.0
 
 **Phase 1 (SRS) Feedback**
 
-No written feedback on the Phase 1 SRS submission was provided to the team. This section therefore records that fact honestly rather than reproducing feedback that was not received. [PLACEHOLDER: if written Phase 1 feedback is later supplied by the supervisor/FYP office, insert the screenshot here.]
+No Phase 1 SRS feedback was received from the FYP office. This section therefore records that fact honestly rather than reproducing feedback that was not received.
 
 In the absence of written evaluator feedback, the team has used the following self-review actions to guide Phase 2, derived from weaknesses identified while re-reading the Phase 1 SRS:
 
@@ -1740,7 +1740,7 @@ The Phase 1 retrospective recorded action items concerning map marker clustering
 | # | Action Item (from last retrospective) | Owner | Status | Notes |
 |---|---|---|---|---|
 | 1 | Complete US-08 map marker clustering and merge PR | Muhammad Abdullah Shahzad | Carried forward | No code existed at Phase 1; rescheduled to Sprint 1 in the revised plan. |
-| 2 | Split US-15 (XGBoost model) into subtasks on the board | Rana Muhammad Zain Zahid | In Progress | Subtasks identified: data preparation, feature engineering, training/tuning, serving + evaluation; board cards to be created in Sprint 1. [PLACEHOLDER: confirm board status] |
+| 2 | Split US-15 (XGBoost model) into subtasks on the board | Rana Muhammad Zain Zahid | To Do (Sprint 2) | Subtasks identified: data preparation, feature engineering, training/tuning, serving + evaluation. Board status: To Do (Sprint 2); board cards to be created in Sprint 1. |
 | 3 | Write unit tests alongside features, not at sprint end | Whole team | Done for prototype | 50 PyTest tests written with the prototype slice, all passing, 90% backend coverage (Section 9). Jest front-end tests still to add in Sprint 1. |
 | 4 | Link UI wireframes to board cards before front-end coding | Muhammad Usman Butt | In Progress | UI prototypes defined in Section 7; link each screen to its story card. |
 | 5 | Log scope adjustments on the board, not only in chat | Muhammad Abdullah Shahzad | In Progress | Sprint re-baselining (18 → 6) recorded in Section 13 of this SDS. |
@@ -1757,7 +1757,7 @@ The Phase 1 retrospective recorded action items concerning map marker clustering
 
 | # | Action | Owner | Due Date | Linked To | Status |
 |---|---|---|---|---|---|
-| 1 | Confirm remaining submission items: submission format and advisor signature lines (SDP meeting report and retrospective) | Whole team | Before Phase 2 submission (5–7 Jan 2027) | Front matter, Section 9.1, Appendices | Open |
+| 1 | Prepare submission: printed copy for physical submission and PDF for online submission; obtain advisor signatures (SDP meeting report and retrospective) | Whole team | Before Phase 2 submission (5–7 Jan 2027) | Front matter, Section 9.1, Appendices | Open |
 | 2 | Accept collaborator invitations on github.com/proplistix/PROPLISTIX-FYP (code pushed 31 Dec 2026, 9 commits); ensure visible commits/PRs from each member | Muhammad Abdullah Shahzad | Before Sprint 1 | Section 9.1 | Open |
 | 3 | Launch buyer survey and schedule interviews; record participant counts honestly | Rana Muhammad Zain Zahid | Sprint 2 | RES-01 | Open |
 | 4 | Obtain supervisor sign-off on the revised plan and calendar (Section 13); watch for Eid/holiday shifts to projected 8th-semester dates | Muhammad Abdullah Shahzad | Sprint 1 | Section 13 | Open |
