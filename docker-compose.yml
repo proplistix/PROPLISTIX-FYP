@@ -1,0 +1,45 @@
+# PROPLISTIX deployment.
+# Default: the Phase 2 prototype (FastAPI + built React UI, SQLite volume).
+# Target architecture services (PostgreSQL/PostGIS, Redis, Qdrant) are
+# behind the "target" profile until the Sprint 1-2 migration:
+#   docker compose --profile target up
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      PROPLISTIX_JWT_SECRET: ${PROPLISTIX_JWT_SECRET:-prototype-dev-secret-change-me}
+    volumes:
+      - app-data:/data
+
+  postgres:
+    image: postgis/postgis:16-3.4
+    profiles: ["target"]
+    environment:
+      POSTGRES_DB: proplistix
+      POSTGRES_USER: proplistix
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-proplistix-dev}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    profiles: ["target"]
+    ports:
+      - "6379:6379"
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    profiles: ["target"]
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant-data:/qdrant/storage
+
+volumes:
+  app-data:
+  postgres-data:
+  qdrant-data:
