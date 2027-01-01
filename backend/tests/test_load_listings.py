@@ -83,4 +83,5 @@ def test_lda_refresh(tmp_path):
         {"scheme_name": "Valencia Town Ph-I-Iv", "status": "Approved"},
     ]}))
     assert loader.refresh_lda(conn, str(data_dir)) == {"lda_records": 2}
-    assert conn.execute("SELECT COUNT(*) FROM lda_schemes").fetchone()[0] == 2
+    # 2 official records + curated DHA Lahore alias
+    assert conn.execute("SELECT COUNT(*) FROM lda_schemes").fetchone()[0] == 3
