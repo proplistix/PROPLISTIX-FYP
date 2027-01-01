@@ -119,6 +119,11 @@ def refresh_lda(conn, data_dir=DATA_DIR, dry_run=False):
         "INSERT INTO lda_schemes (scheme_name, status, developer) VALUES (?,?,?)",
         [(r["scheme_name"], r["status"], r.get("developer") or "Unknown")
          for r in records])
+    # DHA does not appear in LDA lists (separate authority); keep the
+    # curated demo alias so DHA listings verify as Approved.
+    conn.execute(
+        "INSERT INTO lda_schemes (scheme_name, status, developer) "
+        "VALUES ('DHA Lahore', 'Approved', 'Defence Housing Authority')")
     return {"lda_records": len(records)}
 
 
