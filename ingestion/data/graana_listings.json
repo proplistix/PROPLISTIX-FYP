@@ -6,9 +6,9 @@
     "fetched_at": "2027-01-01T07:34:51.256157+00:00",
     "limit": 50,
     "urls_discovered": 60,
-    "total_records": 50,
+    "total_records": 47,
     "errors": [],
-    "note": "Test/sample scrape capped at limit; no seller/agent personal data stored."
+    "note": "Test/sample scrape capped at limit; no seller/agent personal data stored. 3 Cloudflare challenge pages removed 2027-01-01."
   },
   "records": [
     {
@@ -313,21 +313,6 @@
     },
     {
       "source": "Graana",
-      "source_url": "https://www.graana.com/property/10-marla-house-sale-lda-avenue-phase-1-lahore-1587714/",
-      "source_listing_id": "1587714",
-      "title": "Verifying your browser",
-      "price_pkr": null,
-      "size_marla": null,
-      "property_type": null,
-      "bedrooms": null,
-      "bathrooms": null,
-      "area": null,
-      "scheme_name": null,
-      "description": null,
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
-    },
-    {
-      "source": "Graana",
       "source_url": "https://www.graana.com/property/5-marla-house-sale-park-view-city-lahore-1587705/",
       "source_listing_id": "1587705",
       "title": "Graana.com",
@@ -624,36 +609,6 @@
       "area": "Allama Iqbal Town - Nizam Block",
       "scheme_name": "Allama Iqbal Town - Nizam Block",
       "description": "3-bed 5 Marla House in Allama Iqbal Town - Nizam Block, Lahore for PKR 3.2 Crore. 5 Marla double story house for sale in alama iqbal town nizam block fully ventil... Listing ID 1587280.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
-    },
-    {
-      "source": "Graana",
-      "source_url": "https://www.graana.com/property/5-marla-house-sale-allama-iqbal-town-nizam-block-lahore-1587269/",
-      "source_listing_id": "1587269",
-      "title": "Verifying your browser",
-      "price_pkr": null,
-      "size_marla": null,
-      "property_type": null,
-      "bedrooms": null,
-      "bathrooms": null,
-      "area": null,
-      "scheme_name": null,
-      "description": null,
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
-    },
-    {
-      "source": "Graana",
-      "source_url": "https://www.graana.com/property/10-marla-house-sale-allama-iqbal-town-nargis-block-lahore-1587163/",
-      "source_listing_id": "1587163",
-      "title": "Verifying your browser",
-      "price_pkr": null,
-      "size_marla": null,
-      "property_type": null,
-      "bedrooms": null,
-      "bathrooms": null,
-      "area": null,
-      "scheme_name": null,
-      "description": null,
       "fetched_at": "2027-01-01T07:34:51.256157+00:00"
     },
     {

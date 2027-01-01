@@ -31,6 +31,12 @@ SCHEME_ALIASES = {
     "wapda town": "Wapda Echs Ph-I",                  # Approved (WAPDA Employees Cooperative HS)
     "bahria orchard phase 2": "Bahria Orchard Phase-II, Housing Scheme",  # Illegal
     "bahria orchard phase ii": "Bahria Orchard Phase-II, Housing Scheme",  # Illegal
+    # Added 2027-01-01 from real Graana listings vs official LDA records:
+    "allama iqbal town nargis block": "ALLAMA IQBAL TOWN",   # Regular
+    "allama iqbal town nizam block": "ALLAMA IQBAL TOWN",    # Regular
+    "lda avenue phase 1": "LDA AVENUE-I",                    # Regular
+    "sabzazar scheme": "SABZAZAR",                           # Regular
+    "bahria town": "Bahria Town Sector A, B, C",             # Approved
 }
 
 _STATUS_SCORES = {
@@ -68,7 +74,11 @@ def match_scheme_name(scheme_name, schemes):
     if scheme_name is None or not str(scheme_name).strip():
         raise ValueError("scheme_name is required")
 
-    alias_target = SCHEME_ALIASES.get(_normalize(str(scheme_name)))
+    normalized = _normalize(str(scheme_name))
+    # DHA phases are one authority/scheme family (seed alias record).
+    if normalized.startswith(("dha phase", "dha town", "dha rahbar")):
+        normalized = "dha lahore"
+    alias_target = SCHEME_ALIASES.get(normalized)
     if alias_target:
         for scheme in schemes:
             if scheme["scheme_name"] == alias_target:

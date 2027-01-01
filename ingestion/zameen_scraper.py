@@ -370,7 +370,7 @@ def scrape(headless=False, limit=50, delay_s=DELAY_S, search_url=SEARCH_URL):
             print(f"[{i}/{min(limit, len(urls))}] {url}", flush=True)
             try:
                 rec = parse_listing_html(_goto(page, url, delay_s), url, fetched_at)
-                if rec["title"] or rec["price_pkr"]:
+                if rec["price_pkr"] and not _is_challenge(rec["title"] or ""):
                     records.append(rec)
                     # Checkpoint after every listing: closing the browser
                     # or a crash never loses already-scraped records.
