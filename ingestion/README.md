@@ -194,3 +194,12 @@ python ingestion/load_listings.py --db backend/proplistix.db
 - `--lda` replaces `lda_schemes` from `data/lda_schemes.json` in one go.
 - Note: portal listings have no amenity distances yet (`{}`), so the
   Neighbourhood agent scores them low until Overpass (Sprint 2).
+
+### Zameen finding (1 Jan 2027)
+Zameen uses Humbucker bot verification escalating to hCaptcha image
+challenges; verification failed even after manual solving in the
+automation browser. Conclusion: Zameen actively blocks automated
+access. Per project compliance rules we do not bypass captchas or
+spoof fingerprints. Zameen scraper code is retained (parser tested)
+but live ingestion is paused pending a data-partnership/API route.
+Graana + LDA remain the working sources.
