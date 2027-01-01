@@ -104,7 +104,7 @@ def listing_id_from_url(url):
 def parse_search_html(html):
     """Return de-duplicated absolute detail URLs from a search page."""
     urls, seen = [], set()
-    for href in re.findall(r'href="([^"]*/Property/[^"?]+-\d+-\d+-\d+\.html)(?:\?[^"]*)?"', html):
+    for href in re.findall(r'href=["\']([^"\']*/Property/[^"\'?]+\.html)(?:\?[^"\']*)?["\']', html):
         url = href if href.startswith("http") else BASE + href
         url = url.split("?")[0]
         if url not in seen:
@@ -352,6 +352,15 @@ def scrape(headless=False, limit=50, delay_s=DELAY_S, search_url=SEARCH_URL):
             except Exception as exc:
                 errors.append(f"search page {page_no}: {exc}")
                 break
+            if not found:
+                # Save what the browser actually saw, for parser debugging.
+                dbg = os.path.join(os.path.dirname(__file__), "data",
+                                   "zameen_search_debug.html")
+                os.makedirs(os.path.dirname(dbg), exist_ok=True)
+                with open(dbg, "w", encoding="utf-8") as fh:
+                    fh.write(_safe_content(page))
+                print(f"No listing links found; saved page HTML to {dbg}",
+                      flush=True)
             new = [u for u in found if u not in urls]
             if not new:
                 break
