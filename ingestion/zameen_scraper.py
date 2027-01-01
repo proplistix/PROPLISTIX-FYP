@@ -267,25 +267,53 @@ def _is_challenge(html):
     return any(m in html for m in CHALLENGE_MARKERS)
 
 
-def _goto(page, url, delay_s, challenge_wait_s=90):
+def _safe_content(page, tries=10):
+    """page.content() throws while Cloudflare is auto-navigating after a
+    check clears; wait and retry instead of failing the listing."""
+    for _ in range(tries):
+        try:
+            return page.content()
+        except Exception:
+            page.wait_for_timeout(1000)
+    return page.content()
+
+
+def _goto(page, url, delay_s, challenge_wait_s=120):
     """Load a page, patiently waiting out Cloudflare's automatic JS check.
 
-    The check normally clears by itself in a real browser; the mistake is
-    navigating away / reloading before it finishes, which restarts it.
-    So: load once, then poll the same page until real content appears.
-    If a human captcha checkbox appears, we keep waiting (headed mode lets
-    the operator click it) — we never solve captchas programmatically.
+    The check normally clears by itself in a real browser (operator may
+    need to click the checkbox). Navigating away before it finishes
+    restarts it, and right after it clears the page auto-navigates, so
+    content reads must tolerate in-flight navigation.
     """
-    page.goto(url, wait_until="domcontentloaded", timeout=60000)
+    for attempt in range(3):
+        try:
+            page.goto(url, wait_until="domcontentloaded", timeout=60000)
+            break
+        except Exception as exc:
+            if "interrupted by another navigation" in str(exc) and attempt < 2:
+                # Previous page (post-Cloudflare redirect) still navigating.
+                try:
+                    page.wait_for_load_state("domcontentloaded", timeout=15000)
+                except Exception:
+                    pass
+                page.wait_for_timeout(2000)
+                continue
+            raise
     waited = 0
-    while _is_challenge(page.content()) and waited < challenge_wait_s:
+    while _is_challenge(_safe_content(page)) and waited < challenge_wait_s:
         if waited == 0:
             print("  Cloudflare check detected — waiting for it to clear "
-                  "(do not close the browser)...", flush=True)
+                  "(click the checkbox if shown; do not close browser)...",
+                  flush=True)
         page.wait_for_timeout(3000)
         waited += 3
+    try:
+        page.wait_for_load_state("domcontentloaded", timeout=15000)
+    except Exception:
+        pass
     page.wait_for_timeout(int(delay_s * 1000))
-    return page.content()
+    return _safe_content(page)
 
 
 def _save(records, errors, urls, limit, search_url, fetched_at):
