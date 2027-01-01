@@ -82,6 +82,7 @@ def upsert_listings(conn, records, dry_run=False):
             rec.get("description"), (rec.get("fetched_at") or "")[:10] or None,
             rec.get("source"), rec.get("source_url"),
             str(rec["source_listing_id"]), rec.get("fetched_at"),
+            rec.get("latitude"), rec.get("longitude"),
         )
         if dry_run:
             stats["updated" if existing else "inserted"] += 1
@@ -91,7 +92,8 @@ def upsert_listings(conn, records, dry_run=False):
                 """UPDATE listings SET title=?, price_pkr=?, size_marla=?,
                    property_type=?, bedrooms=?, bathrooms=?, area=?,
                    scheme_name=?, description=?, posted_on=?, source=?,
-                   source_url=?, source_listing_id=?, fetched_at=?
+                   source_url=?, source_listing_id=?, fetched_at=?,
+                   latitude=?, longitude=?
                    WHERE id=?""", values + (existing[0],))
             stats["updated"] += 1
         else:
@@ -99,9 +101,9 @@ def upsert_listings(conn, records, dry_run=False):
                 """INSERT INTO listings (title, price_pkr, size_marla,
                    property_type, bedrooms, bathrooms, area, scheme_name,
                    description, posted_on, source, source_url,
-                   source_listing_id, fetched_at, cover_hue,
-                   amenity_distances_m)
-                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,210,'{}')""", values)
+                   source_listing_id, fetched_at, latitude, longitude,
+                   cover_hue, amenity_distances_m)
+                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,210,'{}')""", values)
             stats["inserted"] += 1
     return stats
 

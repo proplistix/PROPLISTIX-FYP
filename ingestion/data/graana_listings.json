@@ -8,7 +8,8 @@
     "urls_discovered": 60,
     "total_records": 47,
     "errors": [],
-    "note": "Test/sample scrape capped at limit; no seller/agent personal data stored. 3 Cloudflare challenge pages removed 2027-01-01."
+    "note": "Test/sample scrape capped at limit; no seller/agent personal data stored. 3 Cloudflare challenge pages removed 2027-01-01.",
+    "geocoded": "43/47 listings, area-centroid precision via OSM Nominatim 2027-01-01"
   },
   "records": [
     {
@@ -24,7 +25,10 @@
       "area": "DHA Town Phase 9",
       "scheme_name": "DHA Town Phase 9",
       "description": "3-bed 5 Marla House in DHA Town Phase 9, Lahore for PKR 3.25 Crore. 5 marla House For Sale in DHA Phase 9 Town, Lahore Enjoy privacy and independenc... Listing ID 1587975.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4488829,
+      "longitude": 74.4114602,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -39,7 +43,10 @@
       "area": "DHA Town Phase 9",
       "scheme_name": "DHA Town Phase 9",
       "description": "3-bed 5 Marla House in DHA Town Phase 9, Lahore for PKR 3.15 Crore. 5 marla House For Sale in DHA Phase 9 Town, Lahore Enjoy privacy and independenc... Listing ID 1587969.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4488829,
+      "longitude": 74.4114602,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -54,7 +61,10 @@
       "area": "DHA Town Phase 9",
       "scheme_name": "DHA Town Phase 9",
       "description": "3-bed 5 Marla House in DHA Town Phase 9, Lahore for PKR 3.15 Crore. 5 marla House For Sale in DHA Phase 9 Town, Lahore Enjoy privacy and independenc... Listing ID 1587966.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4488829,
+      "longitude": 74.4114602,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -69,7 +79,10 @@
       "area": "DHA Town Phase 9",
       "scheme_name": "DHA Town Phase 9",
       "description": "3-bed 5 Marla House in DHA Town Phase 9, Lahore for PKR 3.15 Crore. 5 marla House For Sale in DHA Phase 9 Town, Lahore Enjoy privacy and independenc... Listing ID 1587963.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4488829,
+      "longitude": 74.4114602,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -84,7 +97,10 @@
       "area": "DHA Phase 7",
       "scheme_name": "DHA Phase 7",
       "description": "5-bed 1 Kanal House in DHA Phase 7, Lahore for PKR 17.5 Crore. 1 Kanal House For Sale in DHA Phase 7, Lahore Enjoy privacy and independence in... Listing ID 1587947.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4634638,
+      "longitude": 74.4900654,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -99,7 +115,10 @@
       "area": "DHA Phase 7",
       "scheme_name": "DHA Phase 7",
       "description": "5-bed 1 Kanal House in DHA Phase 7, Lahore for PKR 14.5 Crore. 1 Kanal House For Sale in DHA Phase 7, Lahore Enjoy privacy and independence in... Listing ID 1587943.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4634638,
+      "longitude": 74.4900654,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -114,7 +133,10 @@
       "area": "DHA Phase 7",
       "scheme_name": "DHA Phase 7",
       "description": "5-bed 1 Kanal House in DHA Phase 7, Lahore for PKR 14.25 Crore. 1 Kanal House For Sale in DHA Phase 7, Lahore Enjoy privacy and independence in... Listing ID 1587940.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4634638,
+      "longitude": 74.4900654,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -129,7 +151,10 @@
       "area": "DHA Phase 7",
       "scheme_name": "DHA Phase 7",
       "description": "5-bed 1 Kanal House in DHA Phase 7, Lahore for PKR 14.6 Crore. 1 Kanal House For Sale in DHA Phase 7, Lahore Enjoy privacy and independence in... Listing ID 1587939.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4634638,
+      "longitude": 74.4900654,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -144,7 +169,10 @@
       "area": "DHA Phase 7",
       "scheme_name": "DHA Phase 7",
       "description": "5-bed 1 Kanal House in DHA Phase 7, Lahore for PKR 15 Crore. 1 Kanal House For Sale in DHA Phase 7, Lahore Enjoy privacy and independence in... Listing ID 1587937.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4634638,
+      "longitude": 74.4900654,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -159,7 +187,10 @@
       "area": "DHA Phase 7",
       "scheme_name": "DHA Phase 7",
       "description": "5-bed 1 Kanal House in DHA Phase 7, Lahore for PKR 14.9 Crore. 1 Kanal House For Sale in DHA Phase 7, Lahore Enjoy privacy and independence in... Listing ID 1587936.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4634638,
+      "longitude": 74.4900654,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -174,7 +205,10 @@
       "area": "Lake City",
       "scheme_name": "Lake City",
       "description": "4-bed 7 Marla House in Lake City, Lahore for PKR 4.85 Crore. 7 marla beautiful house for sale in lake city Discover a house that combines pra... Listing ID 1587929.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.3536056,
+      "longitude": 74.2526823,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -189,7 +223,10 @@
       "area": "Lake City",
       "scheme_name": "Lake City",
       "description": "4-bed 7 Marla House in Lake City, Lahore for PKR 4.8 Crore. 7 marla beautiful house for sale in lake city Discover a house that combines pra... Listing ID 1587928.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.3536056,
+      "longitude": 74.2526823,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -204,7 +241,10 @@
       "area": "Lake City",
       "scheme_name": "Lake City",
       "description": "4-bed 7 Marla House in Lake City, Lahore for PKR 4.9 Crore. 7 marla beautiful house for sale in lake city Discover a house that combines pra... Listing ID 1587924.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.3536056,
+      "longitude": 74.2526823,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -219,7 +259,10 @@
       "area": "Bahria Town",
       "scheme_name": "Bahria Town",
       "description": "5-bed 1 Kanal House in Bahria Town, Lahore for PKR 10 Crore. 1 Kanal House For Sale in Bahria town Lahore Discover a house that combines prac... Listing ID 1587896.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.3528484,
+      "longitude": 74.1683426,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -234,7 +277,10 @@
       "area": "Lake City",
       "scheme_name": "Lake City",
       "description": "4-bed 7 Marla House in Lake City, Lahore for PKR 5 Crore. 7 marla beautiful house for sale in lake city lahore Discover a house that combi... Listing ID 1587893.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.3536056,
+      "longitude": 74.2526823,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -249,7 +295,10 @@
       "area": "Park View City",
       "scheme_name": "Park View City",
       "description": "4-bed 5 Marla House in Park View City, Lahore for PKR 2.6 Crore. 5 Marla House For Sale Park View City, Lahore Discover a house that combines pra... Listing ID 1587889.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4526266,
+      "longitude": 74.2023666,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -264,7 +313,10 @@
       "area": "Bahria Town",
       "scheme_name": "Bahria Town",
       "description": "1-bed 500 Sq. Ft. Flat in Bahria Town, Lahore for PKR 95 Lac. 1 Bed Fully Furnished flat For Sale in Bahria town Lahore Discover a house that... Listing ID 1587764.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.3528484,
+      "longitude": 74.1683426,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -279,7 +331,10 @@
       "area": "LDA Avenue Phase 1",
       "scheme_name": "LDA Avenue Phase 1",
       "description": "5-bed 10 Marla House in LDA Avenue Phase 1, Lahore for PKR 4.8 Crore. 10 marla house for sale LDA Avenue Phase 1, Lahore Discover a house that combine... Listing ID 1587730.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4123747,
+      "longitude": 74.2034557,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -294,7 +349,10 @@
       "area": "Park View City",
       "scheme_name": "Park View City",
       "description": "4-bed 5 Marla House in Park View City, Lahore for PKR 2.25 Crore. 5 Marla House For Sale Park View City, Lahore Discover a house that combines pra... Listing ID 1587722.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4526266,
+      "longitude": 74.2023666,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -309,7 +367,10 @@
       "area": "Jubilee Town",
       "scheme_name": "Jubilee Town",
       "description": "4-bed 5 Marla House in Jubilee Town, Lahore for PKR 2.88 Crore. 5 marla house for sale Jubilee Town, Lahore Discover a house that combines pract... Listing ID 1587718.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4069972,
+      "longitude": 74.1898783,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -324,7 +385,10 @@
       "area": "Park View City",
       "scheme_name": "Park View City",
       "description": "5-bed 5 Marla House in Park View City, Lahore for PKR 2 Crore. 5 Marla House For Sale Park View City, Lahore Discover a house that combines pra... Listing ID 1587705.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4526266,
+      "longitude": 74.2023666,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -339,7 +403,10 @@
       "area": "Jubilee Town",
       "scheme_name": "Jubilee Town",
       "description": "4-bed 5 Marla House in Jubilee Town, Lahore for PKR 2.87 Crore. 5 marla house for sale Jubilee Town, Lahore Discover a house that combines pract... Listing ID 1587695.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4069972,
+      "longitude": 74.1898783,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -354,7 +421,10 @@
       "area": "Gulberg",
       "scheme_name": "Gulberg",
       "description": "5-bed 20 Marla House in Gulberg, Lahore for PKR 12 Crore. 5 Bedroom With Attached Washrooms, Drawing Room, Dining Room, TV Lounge, Kitchen... Listing ID 1587690.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.5119955,
+      "longitude": 74.3430178,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -369,7 +439,10 @@
       "area": "Jubilee Town",
       "scheme_name": "Jubilee Town",
       "description": "4-bed 5 Marla House in Jubilee Town, Lahore for PKR 2.87 Crore. 5 marla house for sale Jubilee Town, Lahore Discover a house that combines pract... Listing ID 1587689.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4069972,
+      "longitude": 74.1898783,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -384,7 +457,10 @@
       "area": "Park View City",
       "scheme_name": "Park View City",
       "description": "4-bed 5 Marla House in Park View City, Lahore for PKR 1.75 Crore. 5 Marla House For Sale Park View City, Lahore Discover a house that combines pra... Listing ID 1587687.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4526266,
+      "longitude": 74.2023666,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -399,7 +475,10 @@
       "area": "Gulberg",
       "scheme_name": "Gulberg",
       "description": "2-bed 2065 Sqft Flat in Gulberg, Lahore for PKR 6.2 Crore. 2BHK Available For Sale in Gulberg. Best For Living, Renting Or Investment Purpo... Listing ID 1587670.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.5119955,
+      "longitude": 74.3430178,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -414,7 +493,10 @@
       "area": "Aabpara Housing Society",
       "scheme_name": "Aabpara Housing Society",
       "description": "6-bed 1 Kanal House in Aabpara Housing Society, Lahore for PKR 6 Crore. 1 Kanal House For Sale Aabpara Housing Society, Lahore Discover a house that com... Listing ID 1587647.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": null,
+      "longitude": null,
+      "location_precision": null
     },
     {
       "source": "Graana",
@@ -429,7 +511,10 @@
       "area": "Punjab Cooperative Housing Society (CHS)",
       "scheme_name": "Punjab Cooperative Housing Society (CHS)",
       "description": "3-bed 4 Marla House in Punjab Cooperative Housing Society (CHS), Lahore for PKR 1.9 Crore. 4 Marla House For Sale Punjab Cooperative Housing Society (CHS), Lahore Discover... Listing ID 1587466.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4539109,
+      "longitude": 74.3527088,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -444,7 +529,10 @@
       "area": "Punjab Cooperative Housing Society (CHS)",
       "scheme_name": "Punjab Cooperative Housing Society (CHS)",
       "description": "4-bed 5 Marla House in Punjab Cooperative Housing Society (CHS), Lahore for PKR 3 Crore. 5/Marla House for sale Discover a residential property designed around the essen... Listing ID 1587464.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4539109,
+      "longitude": 74.3527088,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -459,7 +547,10 @@
       "area": "Punjab Cooperative Housing Society (CHS)",
       "scheme_name": "Punjab Cooperative Housing Society (CHS)",
       "description": "3-bed 3 Marla House in Punjab Cooperative Housing Society (CHS), Lahore for PKR 1.85 Crore. Listing ID 1587463.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4539109,
+      "longitude": 74.3527088,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -474,7 +565,10 @@
       "area": "Cavalry Ground",
       "scheme_name": "Cavalry Ground",
       "description": "5-bed 1 Kanal House in Cavalry Ground, Lahore for PKR 8.25 Crore. 1 Kanal House For Sale Cavalry Ground, Lahore Discover a residential property de... Listing ID 1587462.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.5023961,
+      "longitude": 74.3691863,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -489,7 +583,10 @@
       "area": "Cavalry Ground",
       "scheme_name": "Cavalry Ground",
       "description": "3-bed 3 Marla House in Cavalry Ground, Lahore for PKR 1.6 Crore. A beautiful 3-marla house is available for sale in a peaceful and desirable loca... Listing ID 1587461.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.5023961,
+      "longitude": 74.3691863,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -504,7 +601,10 @@
       "area": "Cavalry Ground",
       "scheme_name": "Cavalry Ground",
       "description": "3-bed 5 Marla House in Cavalry Ground, Lahore for PKR 3.6 Crore. 5/Marla House for sale Discover a residential property designed around the essen... Listing ID 1587460.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.5023961,
+      "longitude": 74.3691863,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -519,7 +619,10 @@
       "area": "Park View City",
       "scheme_name": "Park View City",
       "description": "5-bed 5 Marla House in Park View City, Lahore for PKR 2.6 Crore. Ibrahim associate&Builders Brand new house for sale 🏠 Naer to Mosque 🕌 Naer to s... Listing ID 1587429.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4526266,
+      "longitude": 74.2023666,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -534,7 +637,10 @@
       "area": "DHA Phase 6",
       "scheme_name": "DHA Phase 6",
       "description": "5-bed 1 Kanal House in DHA Phase 6, Lahore for PKR 16.5 Crore. 1 Kanal House For Sale in DHA Phase 6, Lahore Enjoy privacy and independence in... Listing ID 1587336.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4716319,
+      "longitude": 74.451084,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -549,7 +655,10 @@
       "area": "DHA Phase 6",
       "scheme_name": "DHA Phase 6",
       "description": "5-bed 1 Kanal House in DHA Phase 6, Lahore for PKR 16.5 Crore. 1 Kanal House For Sale in DHA Phase 6, Lahore Enjoy privacy and independence in... Listing ID 1587334.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4716319,
+      "longitude": 74.451084,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -564,7 +673,10 @@
       "area": "Model Town",
       "scheme_name": "Model Town",
       "description": "6-bed 1 Kanal House in Model Town, Lahore for PKR 12 Crore. 1 Kanal House For Sale Model Town, Lahore An appealing residential opportunity a... Listing ID 1587320.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4755914,
+      "longitude": 74.311068,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -579,7 +691,10 @@
       "area": "Sabzazar Scheme",
       "scheme_name": "Sabzazar Scheme",
       "description": "3-bed 3 Marla House in Sabzazar Scheme, Lahore for PKR 12 Crore. Listing ID 1587313.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": null,
+      "longitude": null,
+      "location_precision": null
     },
     {
       "source": "Graana",
@@ -594,7 +709,10 @@
       "area": "LDA Avenue Phase 1",
       "scheme_name": "LDA Avenue Phase 1",
       "description": "5-bed 10 Marla House in LDA Avenue Phase 1, Lahore for PKR 4.87 Crore. 10 marla House For Sale in LDA Avenue Phase 1, Lahore This independent house pre... Listing ID 1587282.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4123747,
+      "longitude": 74.2034557,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -609,7 +727,10 @@
       "area": "Allama Iqbal Town - Nizam Block",
       "scheme_name": "Allama Iqbal Town - Nizam Block",
       "description": "3-bed 5 Marla House in Allama Iqbal Town - Nizam Block, Lahore for PKR 3.2 Crore. 5 Marla double story house for sale in alama iqbal town nizam block fully ventil... Listing ID 1587280.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": null,
+      "longitude": null,
+      "location_precision": null
     },
     {
       "source": "Graana",
@@ -624,7 +745,10 @@
       "area": "Allama Iqbal Town - Nargis Block",
       "scheme_name": "Allama Iqbal Town - Nargis Block",
       "description": "3-bed 5 Marla House in Allama Iqbal Town - Nargis Block, Lahore for PKR 3.2 Crore. 5 marla double story house for sale in alama iqbal town nergis block fully venti... Listing ID 1587150.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.5132234,
+      "longitude": 74.281659,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -639,7 +763,10 @@
       "area": "DHA Phase 1",
       "scheme_name": "DHA Phase 1",
       "description": "6-bed 1 Kanal House in DHA Phase 1, Lahore for PKR 8 Crore. This house available in discounted price dha phase 1... Listing ID 1587090.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4800151,
+      "longitude": 74.3938664,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -654,7 +781,10 @@
       "area": "Allama Iqbal Town - Nizam Block",
       "scheme_name": "Allama Iqbal Town - Nizam Block",
       "description": "3-bed 5 Marla House in Allama Iqbal Town - Nizam Block, Lahore for PKR 2.35 Crore. 5 Marla double story house for sale in alama iqbal town nizam block fully ventil... Listing ID 1587083.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": null,
+      "longitude": null,
+      "location_precision": null
     },
     {
       "source": "Graana",
@@ -669,7 +799,10 @@
       "area": "DHA Phase 6",
       "scheme_name": "DHA Phase 6",
       "description": "5-bed 1 Kanal House in DHA Phase 6, Lahore for PKR 18.5 Crore. 1 Kanal House For Sale in DHA Phase 6, Lahore Enjoy privacy and independence in... Listing ID 1587069.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4716319,
+      "longitude": 74.451084,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -684,7 +817,10 @@
       "area": "DHA Phase 6",
       "scheme_name": "DHA Phase 6",
       "description": "5-bed 1 Kanal House in DHA Phase 6, Lahore for PKR 18 Crore. 1 Kanal House For Sale in DHA Phase 6, Lahore Enjoy privacy and independence in... Listing ID 1587066.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4716319,
+      "longitude": 74.451084,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -699,7 +835,10 @@
       "area": "DHA Phase 6",
       "scheme_name": "DHA Phase 6",
       "description": "5-bed 1 Kanal House in DHA Phase 6, Lahore for PKR 18.5 Crore. 1 Kanal House For Sale in DHA Phase 6, Lahore Enjoy privacy and independence in... Listing ID 1587059.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4716319,
+      "longitude": 74.451084,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     },
     {
       "source": "Graana",
@@ -714,7 +853,10 @@
       "area": "DHA Phase 6",
       "scheme_name": "DHA Phase 6",
       "description": "5-bed 1 Kanal House in DHA Phase 6, Lahore for PKR 16.5 Crore. 1 Kanal House For Sale in DHA Phase 6, Lahore Enjoy privacy and independence in... Listing ID 1587054.",
-      "fetched_at": "2027-01-01T07:34:51.256157+00:00"
+      "fetched_at": "2027-01-01T07:34:51.256157+00:00",
+      "latitude": 31.4716319,
+      "longitude": 74.451084,
+      "location_precision": "area_centroid (OpenStreetMap Nominatim)"
     }
   ]
 }
