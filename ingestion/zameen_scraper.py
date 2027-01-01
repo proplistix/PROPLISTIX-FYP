@@ -255,7 +255,10 @@ def _launch(pw, headless):
         if parts.password:
             proxy["password"] = unquote(parts.password)
         kwargs["proxy"] = proxy
-    return pw.chromium.launch(**kwargs)
+    # Persistent profile: Cloudflare clearance cookie survives between
+    # runs, so daily runs rarely see the checkbox after the first solve.
+    profile = os.path.join(os.path.dirname(__file__), ".browser-profile-zameen")
+    return pw.chromium.launch_persistent_context(profile, **kwargs)
 
 
 CHALLENGE_MARKERS = ("One moment, please", "Just a moment",
@@ -340,7 +343,7 @@ def scrape(headless=False, limit=50, delay_s=DELAY_S, search_url=SEARCH_URL):
     records, errors, urls = [], [], []
     with sync_playwright() as pw:
         browser = _launch(pw, headless)
-        page = browser.new_page()
+        page = browser.pages[0] if browser.pages else browser.new_page()
         page_no = 1
         while len(urls) < limit:
             url = re.sub(r"Lahore-1-\d+\.html", f"Lahore-1-{page_no}.html", search_url)
