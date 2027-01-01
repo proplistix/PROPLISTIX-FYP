@@ -230,6 +230,10 @@ def parse_listing_html(html, source_url, fetched_at):
         record["area"] = re.sub(r",?\s*Lahore\s*$", "", scrub(record["area"])).strip(" ,")
     record["scheme_name"] = _scheme_from_area(record["area"])
     record["title"] = scrub(record["title"])
+    if not record["title"] or record["title"].lower().startswith("graana"):
+        size = f"{record['size_marla']:g} Marla " if record["size_marla"] else ""
+        record["title"] = (f"{size}{record['property_type'] or 'Property'} "
+                           f"for Sale in {record['area']}, Lahore")
     desc = scrub(record["description"])
     record["description"] = desc[:500] if desc else None
     return record
