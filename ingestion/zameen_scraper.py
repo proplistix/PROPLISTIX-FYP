@@ -263,7 +263,7 @@ def _launch(pw, headless):
 
 CHALLENGE_MARKERS = ("One moment, please", "Just a moment",
                      "Checking your browser", "cf-challenge",
-                     "Verify you are human")
+                     "Verify you are human", "humbucker", "hb-challenge")
 
 
 def _is_challenge(html):
