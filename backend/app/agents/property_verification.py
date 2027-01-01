@@ -86,7 +86,7 @@ def match_scheme_name(scheme_name, schemes):
 
     best, best_score = None, 0.0
     for scheme in schemes:
-        score = _similarity(str(scheme_name), scheme["scheme_name"])
+        score = _similarity(normalized, scheme["scheme_name"])
         if score > best_score:
             best, best_score = scheme, score
 
