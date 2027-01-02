@@ -59,7 +59,7 @@ LISTINGS = [
         "title": "10 Marla House in Bahria Town Sector C",
         "price_pkr": 31000000, "size_marla": 10, "property_type": "House",
         "bedrooms": 5, "bathrooms": 5, "area": "Bahria Town",
-        "scheme_name": "Bahria Town Lahore", "developer": "Bahria Town (Pvt) Ltd",
+        "scheme_name": "Bahria Town Sector C", "developer": "Bahria Town (Pvt) Ltd",
         "description": "Demo listing: facing park, solid wood work, close to Grand Jamia Mosque and food street.",
         "latitude": 31.3674, "longitude": 74.1840, "posted_on": "2026-12-18",
         "source": "Demo seed data", "cover_hue": 150,
@@ -109,8 +109,8 @@ LISTINGS = [
         "title": "8 Marla House in Bahria Orchard Phase 2",
         "price_pkr": 24000000, "size_marla": 8, "property_type": "House",
         "bedrooms": 5, "bathrooms": 5, "area": "Bahria Orchard",
-        "scheme_name": "Bahria Orchard", "developer": "Bahria Town (Pvt) Ltd",
-        "description": "Demo listing: corner house, wide road, near Orchard Mall. Scheme approval under process in sample data.",
+        "scheme_name": "Bahria Orchard Phase 2", "developer": "Bahria Town (Pvt) Ltd",
+        "description": "Demo listing: corner house, wide road, near Orchard Mall.",
         "latitude": 31.3300, "longitude": 74.2050, "posted_on": "2026-12-19",
         "source": "Demo seed data", "cover_hue": 20,
         "amenity_distances_m": {"school": 700, "hospital": 1900, "mosque": 450, "market": 650, "transport": 1700},
@@ -166,3 +166,41 @@ LISTINGS = [
         "amenity_distances_m": {"school": 550, "hospital": 1000, "mosque": 350, "market": 300, "transport": 250},
     },
 ]
+
+
+# --- Official LDA import (ingestion spike) ---------------------------------
+# ingestion/lda_scraper.py writes ingestion/data/lda_schemes.json. When that
+# file contains records, they replace the sample list above. Demo-critical
+# alias (DHA Lahore) is merged in because DHA does not appear in the
+# extracted approved rows; Bahria Town and Sajid Garden match real official
+# records (Bahria Town Sector A, B, C / Sajid Garden HS).
+import json as _json
+import os as _os
+
+_OFFICIAL_PATH = _os.path.join(
+    _os.path.dirname(__file__), "..", "..", "ingestion", "data", "lda_schemes.json")
+_ALIASES = [s for s in LDA_SCHEMES if s["scheme_name"] == "DHA Lahore"]
+
+
+def load_lda_schemes():
+    """Return (schemes, data_source_label): official import if present."""
+    try:
+        with open(_OFFICIAL_PATH, encoding="utf-8") as fh:
+            payload = _json.load(fh)
+        records = payload.get("records", [])
+    except (OSError, ValueError):
+        records = []
+    if not records:
+        return LDA_SCHEMES, LDA_DATA_SOURCE
+    schemes = [{"scheme_name": r["scheme_name"], "status": r["status"],
+                "developer": r.get("developer") or "Unknown"} for r in records]
+    names = {s["scheme_name"].lower() for s in schemes}
+    schemes += [a for a in _ALIASES if a["scheme_name"].lower() not in names]
+    fetched = payload.get("metadata", {}).get("fetched_at", "")[:10]
+    counts = {}
+    for r in records:
+        counts[r["status"]] = counts.get(r["status"], 0) + 1
+    breakdown = ", ".join(f"{counts[k]} {k.lower()}" for k in sorted(counts))
+    label = (f"Official LDA scheme lists (lda.gop.pk, fetched {fetched}, "
+             f"{len(records)} schemes: {breakdown}; DHA demo alias merged)")
+    return schemes, label

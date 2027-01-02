@@ -8,3 +8,4 @@ htmlcov/
 node_modules/
 frontend/dist/
 .env
+ingestion/.browser-profile-*/

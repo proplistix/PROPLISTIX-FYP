@@ -274,7 +274,7 @@ async def verification_report(listing_id: int, body: VerificationIn,
         conn.close()
 
     report = await orchestrator.generate_report(
-        listing, schemes, seed_data.LDA_DATA_SOURCE, tax_rates,
+        listing, schemes, seed_data.load_lda_schemes()[1], tax_rates,
         seed_data.TAX_FINANCE_ACT_YEAR,
         body.buyer_filer_status, body.seller_filer_status,
     )
@@ -308,7 +308,7 @@ def lda_schemes():
     finally:
         conn.close()
     return {"schemes": [dict(r) for r in rows],
-            "data_source": seed_data.LDA_DATA_SOURCE}
+            "data_source": seed_data.load_lda_schemes()[1]}
 
 
 @app.get("/api/tax-rates")
